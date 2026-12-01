@@ -212,7 +212,7 @@ The partial derivatives are derived separately. The first derivative to be defin
     \frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}\theta} = -m_p \hspace{1pt} g \hspace{1pt} \left(x_p \hspace{1pt} cos(\theta)-y_p \hspace{1pt} sin(\theta)\right)-m_b \hspace{1pt} g \hspace{1pt} \left(x \hspace{1pt} cos(\theta) - y_b \hspace{1pt} sin(\theta)\right)
 \end{equation}
 
-The partial derivative with respect to the angular velocity $\dot{\theta}$ is derived in \autoref{}, which was then differentiated with respect to time in \autoref{}
+The partial derivative with respect to the angular velocity $\dot{\theta}$ is derived in \autoref{eq: angular velocity derivative}, which was then differentiated with respect to time in \autoref{eq: angular velocity time}
 \begin{equation}\label{eq: angular velocity derivative}
     \frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}=J_p \hspace{1pt} \dot{\theta} + J_{bo}\hspace{1pt} \dot{\theta}
 \end{equation}
@@ -221,4 +221,14 @@ The partial derivative with respect to the angular velocity $\dot{\theta}$ is de
     \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}\right) = J_p \hspace{1pt} \ \ddot{\theta} + J_{bo} \hspace{1pt} \ddot{\theta} + 2 \hspace{1pt} m_b \hspace{1pt} x_b \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}
 \end{equation}
 
-The derivatives are substituted into
+The derivatives are substituted into the lagrange-euler formula and obtaining the following formula, \cref{eq: L-E angular}:
+
+\begin{equation}\label{eq: L-E angular}
+    \ddot{\theta} \left(J_{bo}+J_p+m_b \left(x^2+y_b^2\right)\right)+ 2\hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}+m_b \hspace{1pt} g\left(x \hspace{1pt} cos(\theta)-y_b \hspace{1pt} sin(\theta)\right) + m_b \hspace{1pt} g\left(x_p \hspace{1pt} cos(\theta)-y_p \hspace{1pt} sin(\theta)\right) = -B_{\theta} \hspace{1pt} \dot{\theta}
+\end{equation}
+
+By isolating the highest order term, $\ddot{\theta}$, an expression for the angular acceleration can be obtained, which later will become useful when constructing state-space 
+
+\subsection{Translational variable}
+The counteracting forces on the translational system have been identified, with force from the lead screw and translational damping given by friction. Given these identifications 
+
