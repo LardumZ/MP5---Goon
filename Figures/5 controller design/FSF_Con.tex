@@ -1,0 +1,134 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        thick,
+        block/.style={
+            draw=blue!60!black,
+            fill=blue!8,
+            rectangle,
+            rounded corners=2pt,
+            align=center,
+            minimum height=1cm,
+            minimum width=1.2cm
+        },
+        sum/.style={
+            draw=blue!60!black,
+            fill=white,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        },
+        signal/.style={
+            ->,
+            thick
+        }
+    ]
+
+    % Background
+    \draw[
+        fill=teal!5,
+        draw=teal!40,
+        dashed,
+        rounded corners=4pt
+    ] (-2.2,-4) rectangle (12.5,1.9);
+
+    % Title
+    \node[font=\large\bfseries] at (5,1.2)
+        {Continuous Time ($s$-domain)};
+
+    % Reference input
+    \coordinate (input) at (-1.8,0);
+
+    % Error summing junction
+    \node[sum] (sum1) at (0,0) {};
+
+    % Integral controller
+    \node[block] (integrator) at (2.5,0)
+        {$\displaystyle\frac{1}{s}$};
+
+    \node[block] (Ki) at (4.8,0) {$K_i$};
+
+    % Controller summing junction
+    \node[sum] (sum2) at (6.5,0) {};
+
+    % Continuous plant
+    \node[block, minimum width=2.6cm]
+        (plant) at (9.5,0) {Plant};
+
+    % Full state feedback gain
+    \node[block, minimum width=1.8cm]
+        (K) at (9.5,-2.4) {$K$};
+
+    % Output and feedback coordinates
+    \coordinate (output) at (12.1,0);
+    \coordinate (feedback) at (11.5,0);
+
+    % Reference signal
+    \draw[signal] (input) --
+        node[above] {$R(t)$} (sum1.west);
+
+    % Error signal
+    \draw[signal] (sum1.east) --
+        node[above] {$E(t)$} (integrator.west);
+
+    % Integral controller path
+    \draw[signal] (integrator.east) -- (Ki.west);
+    \draw[signal] (Ki.east) -- (sum2.west);
+
+    % Control signal
+    \draw[signal] (sum2.east) --
+        node[above] {$U(t)$} (plant.west);
+
+    % Plant output
+    \draw[signal] (plant.east) --
+        node[above] {$\theta(t)$} (output);
+
+    % State feedback signals
+    \draw[signal]
+        ([xshift=-0.6cm]plant.south) --
+        node[left] {$\omega$}
+        ([xshift=-0.6cm]K.north);
+
+    \draw[signal]
+        (plant.south) --
+        node[left] {$x$}
+        (K.north);
+
+    \draw[signal]
+        ([xshift=0.6cm]plant.south) --
+        node[left] {$v$}
+        ([xshift=0.6cm]K.north);
+
+    % Angular position feedback to K
+    \draw[signal] (feedback) --
+        (11.5,-2.4) -- (K.east);
+
+    % Negative full state feedback
+    \draw[signal] (K.west) --
+        (6.5,-2.4) -- (sum2.south);
+
+    % Outer tracking feedback loop
+    \draw[signal] (11.5,-2.4) --
+        (11.5,-3.4) --
+        (0,-3.4) --
+        node[right, pos=0.55] {$\theta(t)$}
+        (sum1.south);
+
+    % Summing junction signs
+    \node at (-0.4,-0.40) {$+$};
+    \node at (0.45,-0.4) {$-$};
+
+    \node at (6.05,-0.40) {$+$};
+    \node at (6.95,-0.4) {$-$};
+
+    % Branching points
+    \fill (feedback) circle (1.8pt);
+    \fill (11.5,-2.4) circle (1.8pt);
+
+    \end{tikzpicture}%
+    }
+    \caption{Continuous full state feedback controller}
+    \label{fig:continuous_FSF}
+\end{figure}

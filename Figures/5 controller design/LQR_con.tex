@@ -1,0 +1,132 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        thick,
+        block/.style={
+            draw=blue!60!black,
+            fill=blue!8,
+            rectangle,
+            rounded corners=2pt,
+            align=center,
+            minimum height=1cm,
+            minimum width=1.5cm
+        },
+        continuous/.style={
+            block,
+            draw=teal!60!black,
+            fill=teal!8,
+            minimum width=2cm
+        },
+        sum/.style={
+            draw=blue!60!black,
+            fill=white,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        },
+        signal/.style={
+            ->,
+            thick
+        }
+    ]
+
+    % Background (drawn first to avoid background layers)
+    \draw[
+        fill=blue!3,
+        draw=blue!40,
+        dashed,
+        rounded corners=4pt
+    ] (-2.4,-3.5) rectangle (13.8,2.2);
+
+    % Title
+    \node[font=\large\bfseries] at (5.7,1.7)
+        {Continuous Time ($s$-domain)};
+
+    % Reference input
+    \coordinate (input) at (-2,0);
+
+    % Reference scaling gain
+    \node[block] (N) at (0,0)
+        {$\overline{N}$};
+
+    % Summing junction
+    \node[sum] (sum1) at (2,0) {};
+
+    % Actuator
+    \node[continuous] (actuator) at (4.5,0)
+        {Actuator\\$G_a(s)$};
+
+    % State-space plant
+    \node[continuous, minimum width=3cm]
+        (plant) at (8,0)
+        {Plant\\
+        $\dot{\mathbf{x}} =
+        A\mathbf{x}+Bv$};
+
+    % Output matrix
+    \node[continuous, minimum width=1cm]
+        (C) at (11.5,0) {$C$};
+
+    % LQR feedback gain
+    \node[block] (K) at (6,-2.3)
+        {$K$};
+
+    % Output and feedback coordinates
+    \coordinate (output) at (13.4,0);
+    \coordinate (feedback) at (10.2,0);
+
+    % Reference input
+    \draw[signal] (input) --
+        node[above] {$r(t)$} (N.west);
+
+    % Reference gain to summing junction
+    \draw[signal] (N.east) -- (sum1.west);
+
+    % Controller output to actuator
+    \draw[signal] (sum1.east) --
+        node[above] {$u(t)$} (actuator.west);
+
+    % Actuator output to plant
+    \draw[signal] (actuator.east) --
+        node[above] {$v(t)$} (plant.west);
+
+    % Plant state vector
+    \draw[signal] (plant.east) --
+        node[above] {$\mathbf{x}(t)$} (C.west);
+
+    % System output
+    \draw[signal] (C.east) --
+        node[above] {$y(t)$} (output);
+
+    % State feedback to LQR gain
+    \draw[signal] (feedback) --
+        (10.2,-2.3) --
+        node[above] {$\mathbf{x}(t)$} (K.east);
+
+    % Negative state feedback
+    \draw[signal] (K.west) --
+        node[above] {$K\mathbf{x}(t)$}
+        (2,-2.3) -- (sum1.south);
+
+    % Summing junction signs
+    \node at (1.45,-0.25) {$+$};
+    \node at (2.25,-0.55) {$-$};
+
+    % State feedback branching point
+    \fill (feedback) circle (1.8pt);
+
+    % Block descriptions
+    \node[font=\small] at (0,-0.85)
+        {Reference gain};
+
+    \node[font=\small] at (6,-3.05)
+        {LQR feedback gain};
+
+    \end{tikzpicture}%
+    }
+    \caption{Continuous-time LQR controller with
+    actuator and full-state feedback.}
+    \label{fig:continuous_LQR}
+\end{figure}

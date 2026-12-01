@@ -1,0 +1,174 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        auto,
+        >=stealth,
+        thick,
+        block/.style={
+            draw=blue!60!black,
+            fill=blue!8,
+            rectangle,
+            rounded corners=2pt,
+            minimum height=1cm,
+            minimum width=1.2cm
+        },
+        continuous/.style={
+            block,
+            draw=teal!60!black,
+            fill=teal!8,
+            align=center,
+            minimum width=1.8cm
+        },
+        converter/.style={
+            block,
+            draw=black!70,
+            fill=gray!10,
+            align=center,
+            minimum width=1.4cm
+        },
+        sum/.style={
+            draw=blue!60!black,
+            fill=white,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        },
+        signal/.style={
+            ->,
+            thick
+        }
+    ]
+
+    % Input and first summing junction
+    \coordinate (input) at (-1.8,0);
+    \node[sum] (sum1) at (0,0) {};
+    \coordinate (branch) at (1.3,0);
+
+    % Discrete PID controller
+    \node[block] (P) at (2.5,1.5) {$K_p$};
+    \node[block] (I) at (2.5,0) {$K_i$};
+    \node[block] (D) at (2.5,-1.5) {$K_d$};
+
+    % Discrete integral and derivative operators
+    \node[block, minimum width=2cm]
+        (integrator) at (4.8,0)
+        {$\displaystyle\frac{T_s}{1-z^{-1}}$};
+
+    \node[block, minimum width=2cm]
+        (derivative) at (4.8,-1.5)
+        {$\displaystyle\frac{1-z^{-1}}{T_s}$};
+
+    % Controller summing junction
+    \node[sum] (sum2) at (7,0) {};
+
+    % Digital-to-analog converter and ZOH
+    \node[converter] (dac) at (9,0)
+        {DAC\\ZOH};
+
+    % Continuous actuator and plant
+    \node[continuous] (actuator) at (11.5,0)
+        {Actuator\\$G_a(s)$};
+
+    \node[continuous] (plant) at (14.2,0)
+        {Plant\\$G_p(s)$};
+
+    % Output
+    \coordinate (output) at (16.2,0);
+    \coordinate (feedback) at (15.6,0);
+
+    % Analog-to-digital converter
+    \node[converter] (adc) at (9,-2.8)
+        {ADC\\$T_s$};
+
+    % Reference input
+    \draw[signal] (input) --
+        node[above] {$R(z)$} (sum1);
+
+    % Error signal
+    \draw (sum1) --
+        node[above] {$E(z)$} (branch);
+
+    % Proportional branch
+    \draw[signal] (branch) |- (P.west);
+    \draw[signal] (P.east) -| (sum2.north);
+
+    % Integral branch
+    \draw[signal] (branch) -- (I.west);
+    \draw[signal] (I.east) -- (integrator.west);
+    \draw[signal] (integrator.east) -- (sum2.west);
+
+    % Derivative branch
+    \draw[signal] (branch) |- (D.west);
+    \draw[signal] (D.east) -- (derivative.west);
+    \draw[signal] (derivative.east) -| (sum2.south);
+
+    % Discrete controller output
+    \draw[signal] (sum2.east) --
+        node[above] {$U(z)$} (dac.west);
+
+    % Continuous actuator input
+    \draw[signal] (dac.east) --
+        node[above] {$U(s)$} (actuator.west);
+
+    % Actuator to plant
+    \draw[signal] (actuator.east) -- (plant.west);
+
+    % Continuous system output
+    \draw[signal] (plant.east) --
+        node[above] {$\theta(s)$} (output);
+
+    % Continuous feedback to ADC
+    \draw[signal] (feedback) -- (15.6,-2.8) --
+        node[above] {$\theta(s)$} (adc.east);
+
+    % Discrete feedback to summing junction
+    \draw[signal] (adc.west) --
+        node[above] {$\theta(z)$} (0,-2.8)
+        -- (sum1.south);
+
+    % Summing junction signs
+    \node at (-0.55,-0.25) {$+$};
+    \node at (0.25,-0.55) {$-$};
+
+    \node at (6.7,0.55) {$+$};
+    \node at (6.45,0.25) {$+$};
+    \node at (6.7,-0.55) {$+$};
+
+    % Branching points
+    \fill (branch) circle (1.8pt);
+    \fill (feedback) circle (1.8pt);
+
+    % Domain titles
+    \node[font=\large\bfseries] (discreteTitle)
+        at (3.3,2.5) {Discrete Time ($z$-domain)};
+
+    \node[font=\large\bfseries] (continuousTitle)
+        at (13.2,2.5) {Continuous Time ($s$-domain)};
+
+    % Background regions
+    \begin{scope}[on background layer]
+
+        % Discrete-time region
+        \draw[
+            fill=blue!5,
+            draw=blue!40,
+            dashed,
+            rounded corners=4pt
+        ] (-2,-3.5) rectangle (8.4,2.9);
+
+        % Continuous-time region
+        \draw[
+            fill=teal!5,
+            draw=teal!40,
+            dashed,
+            rounded corners=4pt
+        ] (9.6,-3.5) rectangle (16.4,2.9);
+
+    \end{scope}
+
+    \end{tikzpicture}%
+    }
+    \caption{Discrete PID controller with a continuous actuator and plant.}
+    \label{fig:discrete_PID}
+\end{figure}

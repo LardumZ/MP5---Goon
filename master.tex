@@ -1,0 +1,38 @@
+\documentclass[11pt,oneside,a4paper,openany]{report}
+\input{setup/preamble.tex}% package inclusion and set up of the document
+\input{setup/hyphenations.tex}% 
+\input{setup/macros.tex}% my new macros
+\begin{document}
+%frontmatter
+\pagestyle{empty} %disable headers and footers
+\pagenumbering{roman} %use roman page numbering in the frontmatter
+% Each titlepage resets its page counter; suppress cover page anchors.
+\hypersetup{pageanchor=false}
+\input{sections/frontpageImage.tex}
+\input{sections/frontpage.tex}
+\hypersetup{pageanchor=true}
+\input{sections/colophon.tex}
+\input{sections/titlepages.tex}
+\cleardoublepage
+\pdfbookmark[0]{Contents}{label:contents}
+\pagestyle{fancy} %enable headers and footers again
+\tableofcontents
+\listoftodos
+\input{sections/0 preface.tex}
+\newpage
+\input{sections/Acronyms}
+\cleardoublepage
+%mainmatter
+\pagenumbering{arabic} %use arabic page numbering in the mainmatter
+\input{sections/1 introduction.tex}
+\input{sections/2 Problem.tex} %Vilijams
+\input{sections/3 Meth} %allah
+\input{sections/4 Experiments}
+\input{sections/5 Controller design}
+\input{sections/9 conclusion.tex}
+% If you do not write the report in English, translating the bibliography title to, e.g., Danish, should not be done here. Instead, you should change the main language in the preamble (look for the line \usepackage[danish,english]{babel} and change the order/delete the 'english' option). See more in the babel package documentation.
+\printbibliography[heading=bibintoc, title=Bibliography]
+\label{bib:mybiblio}
+\appendix
+\input{sections/appAname.tex}
+\end{document}

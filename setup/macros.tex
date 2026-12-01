@@ -1,0 +1,80 @@
+% AAU title page with explicit column widths and no tabular interword glue.
+\newlength{\titlepageleftcolumnwidth}
+\newlength{\titlepagerightcolumnwidth}
+\newcommand{\aautitlepage}[3]{%
+  \begingroup
+  \setlength{\titlepageleftcolumnwidth}{0.5\textwidth-\tabcolsep}%
+  \setlength{\titlepagerightcolumnwidth}{\textwidth-2\tabcolsep-\titlepageleftcolumnwidth}%
+  \thispagestyle{empty}%
+  \noindent
+  \begin{minipage}[t]{\titlepageleftcolumnwidth}
+    \vspace{0pt}\raggedright
+    \iflanguage{danish}{%
+      \includegraphics[width=\linewidth]{AAUgraphics/aau_logo_da}%
+    }{%
+      \includegraphics[width=\linewidth]{AAUgraphics/aau_logo_en}%
+    }\par\bigskip
+    #1\par
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\titlepagerightcolumnwidth}
+    \vspace{0pt}
+    {\raggedleft\sffamily\small #2\par}
+    \bigskip
+    \textbf{\iflanguage{danish}{Resum\'e:}{Abstract:}}\par\bigskip
+    \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#3}}%
+  \end{minipage}\par
+  \vfill
+  \iflanguage{danish}{%
+    \noindent{\footnotesize\emph{Rapportens indhold er frit tilgængeligt, men offentliggørelse (med kildeangivelse) må kun ske efter aftale med forfatterne.}}%
+  }{%
+    \noindent{\footnotesize\emph{The content of this report is freely available, but publication (with reference) may only be pursued due to agreement with the author.}}%
+  }%
+  \clearpage
+  \endgroup
+}
+%Create english project info
+\newcommand{\englishprojectinfo}[8]{%
+  \parbox[t]{\titlepageleftcolumnwidth}{
+    \textbf{Title:}\\ #1\bigskip\par
+    \textbf{Theme:}\\ #2\bigskip\par
+    \textbf{Project Period:}\\ #3\bigskip\par
+    \textbf{Project Group:}\\ #4\bigskip\par
+    \textbf{Participant(s):}\\ #5\bigskip\par
+    \textbf{Supervisor(s):}\\ #6\bigskip\par
+    \textbf{Copies:} #7\bigskip\par
+    \textbf{Page Numbers:} \pageref{LastPage}\bigskip\par
+    \textbf{Date of Completion:}\\ #8
+  }
+}
+
+%Create danish project info
+\newcommand{\danishprojectinfo}[8]{%
+  \parbox[t]{\titlepageleftcolumnwidth}{
+    \textbf{Titel:}\\ #1\bigskip\par
+    \textbf{Tema:}\\ #2\bigskip\par
+    \textbf{Projektperiode:}\\ #3\bigskip\par
+    \textbf{Projektgruppe:}\\ #4\bigskip\par
+    \textbf{Deltager(e):}\\ #5\bigskip\par
+    \textbf{Vejleder(e):}\\ #6\bigskip\par
+    \textbf{Oplagstal:} #7\bigskip\par
+    \textbf{Sidetal:} \pageref{LastPage}\bigskip\par
+    \textbf{Afleveringsdato:}\\ #8
+  }
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% An example environment
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremheaderfont{\normalfont\bfseries}
+\theorembodyfont{\normalfont}
+\theoremstyle{break}
+\def\theoremframecommand{{\color{gray!50}\vrule width 5pt \hspace{5pt}}}
+\newshadedtheorem{exa}{Example}[chapter]
+\newenvironment{example}[1]{%
+		\begin{exa}[#1]
+}{%
+		\end{exa}
+}
+
+
+\newcommand{\racist}{+5 points for you bitch!!}

@@ -1,0 +1,197 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        >=stealth,
+        thick,
+        structure/.style={
+            draw=blue!20!black,
+            line width=2.2pt,
+            line cap=round
+        },
+        reference/.style={
+            draw=gray!50,
+            line width=2.2pt,
+            line cap=round
+        },
+        dimension/.style={
+            draw=black!80,
+            thin,
+            |-| 
+        },
+        axis/.style={
+            ->,
+            thin
+        },
+        mass/.style={
+            draw=blue!20!black,
+            fill=blue!25,
+            thick
+        },
+        point/.style={
+            circle,
+            draw=blue!20!black,
+            fill=yellow!70!orange,
+            inner sep=1.5pt
+        }
+    ]
+
+    % Adjustable parameters
+    \def\ang{20}
+    \def\length{5}
+    \def\x{2.3}
+    \def\xp{1.7}
+    \def\massheight{1.1}
+    \def\masswidth{1.1}
+
+    % ---------------------------------
+    % Undeformed reference configuration
+    % ---------------------------------
+
+    % Vertical member
+    \draw[reference]
+        (0,0) -- (0,-\length);
+
+    % Horizontal member
+    \draw[reference]
+        (-2.2,-\length) -- (3,-\length);
+
+    % Reference mass
+    \draw[
+        draw=gray!50,
+        fill=gray!20
+    ]
+        (-0.55,-\length)
+        rectangle
+        (0.55,{-\length+\massheight});
+
+    % Reference centre of mass
+    \node[
+        circle,
+        draw=gray!60,
+        fill=yellow!40,
+        inner sep=2.2pt
+    ] (refcom) at (0,{-\length+\massheight/2}) {};
+
+    \node[
+        circle,
+        fill=black,
+        inner sep=0.8pt
+    ] at (refcom.center) {};
+
+    % Fixed coordinate system
+    \draw[axis, gray!60]
+        (0,0) -- (0.95,0);
+
+    \draw[axis, gray!60]
+        (0,0) -- (0,0.95);
+
+    % ---------------------------------
+    % Rotated configuration
+    % ---------------------------------
+
+    \begin{scope}[rotate=-\ang]
+
+        % Vertical member
+        \draw[structure]
+            (0,0) -- (0,-\length);
+
+        % Horizontal member
+        \draw[structure]
+            (-2.8,-\length) -- (2.9,-\length);
+
+        % Mass
+        \draw[mass]
+            ({\x-\masswidth/2},-\length)
+            rectangle
+            ({\x+\masswidth/2},
+             {-\length+\massheight});
+
+        % Centre of mass: yellow circle with black center dot
+        \node[
+            circle,
+            draw=blue!20!black,
+            fill=yellow!70!orange,
+            inner sep=2.2pt
+        ] (masscentre) at (\x,{-\length+\massheight/2}) {};
+
+        \node[
+            circle,
+            fill=black,
+            inner sep=0.8pt
+        ] at (masscentre.center) {};
+
+        % Reference point P
+        \node[point] (P)
+            at (-\xp,-\length) {};
+
+        % Rotated coordinate system
+        \draw[axis]
+            (0,0) -- (1,0)
+            node[right] {$x$};
+
+        \draw[axis]
+            (0,0) -- (0,1)
+            node[above] {$y$};
+
+        % Dashed reference line
+        \draw[red!70, dashed, thin]
+            (-\xp,0) -- (0,0);
+
+        % Vertical dimension yp
+        \draw[dimension]
+            (-\xp,0) --
+            node[left] {$y_p$}
+            (-\xp,-\length);
+
+        % Vertical dimension yb
+        \draw[dimension]
+            (-0.3,0) --
+            node[left] {$y_b$}
+            (-0.3,{-\length+\massheight/2});
+
+        % Horizontal dimension xp
+        \draw[dimension]
+            (-\xp,{-\length-0.25}) --
+            node[below] {$x_p$}
+            (0,{-\length-0.25});
+
+        % Horizontal dimension x
+        \draw[dimension]
+            (0,{-\length+\massheight/2}) --
+            node[below] {$x$}
+            (masscentre.center);
+
+    \end{scope}
+
+    % ---------------------------------
+    % Angular displacement
+    % ---------------------------------
+
+    % Upper angle
+    \draw[thin]
+        (0,-1)
+        arc[
+            start angle=-90,
+            end angle={-90-\ang},
+            radius=1
+        ];
+
+    \node at ({-90-\ang/2}:1.2)
+        {$\theta$};
+
+
+
+    % Pivot point
+    \draw[
+        draw=blue!20!black,
+        fill=blue!8,
+        thick
+    ] (0,0) circle (0.12);
+
+    \node[above left] at (0.03,0.05) {$O$};
+
+    \end{tikzpicture}
+    \caption{Sketch of the mechanical system
+    and its coordinate definitions.}
+    \label{fig:mechanical_system}
+\end{figure}

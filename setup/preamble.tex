@@ -1,0 +1,188 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Language, Encoding and Fonts
+% http://en.wikibooks.org/wiki/LaTeX/Internationalization
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% UTF-8 is the default in current LaTeX; no inputenc package is needed.
+% Make latex understand and use the typographic
+% rules of the language used in the document.
+\usepackage[danish,english]{babel}
+% Use the palatino font
+\usepackage[sc]{mathpazo}
+\linespread{1.05}         % Palatino needs more leading (space between lines)
+% Choose the font encoding
+\usepackage[T1]{fontenc}
+\usepackage{scsnowman}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graphics and Tables
+% http://en.wikibooks.org/wiki/LaTeX/Importing_Graphics
+% http://en.wikibooks.org/wiki/LaTeX/Tables
+% http://en.wikibooks.org/wiki/LaTeX/Colors
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% load a colour package
+\usepackage[table]{xcolor}
+% AAU Colors - Dark Blue
+\definecolor{aaublue}{RGB}{33,26,82}
+
+% Mechanical components - Orange
+\definecolor{mechanicalorange}{RGB}{239,126,66}
+
+% Electrical components - Green
+\definecolor{electricalgreen}{RGB}{46,139,87}
+\newcommand{\w}[1]{\textcolor{white}{#1}}
+% The standard graphics inclusion package
+\usepackage{graphicx}
+% Allow usage of svg graphics
+\usepackage{svg} 
+% Set up how figure and table captions are displayed
+\usepackage{caption}
+\captionsetup{%
+  font=footnotesize,% set font size to footnotesize
+  labelfont=bf % bold label (e.g., Figure 3.2) font
+}
+% Make the standard latex tables look so much better
+\usepackage{array,booktabs}
+% Enable the use of frames around, e.g., theorems
+% The framed package is used in the example environment
+\usepackage{framed}
+
+% One-page cover background using the current LaTeX shipout hook.
+% Replaces background/everypage, preserving the original centred 1.1 scale.
+\newcommand{\AAUCoverBackground}{%
+  \AddToHookNext{shipout/background}{%
+    \put(-0.05\paperwidth,-1.05\paperheight){%
+      \includegraphics[width=1.1\paperwidth,height=1.1\paperheight]{AAUgraphics/aau_waves}%
+    }%
+  }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mathematics
+% http://en.wikibooks.org/wiki/LaTeX/Mathematics
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Defines new environments such as equation,
+% align and split 
+\usepackage{amsmath}
+% Adds new math symbols
+\usepackage{amssymb}
+\usepackage{siunitx}
+% Use theorems in your document
+% The ntheorem package is also used for the example environment
+% When using thmmarks, amsmath must be an option as well. Otherwise \eqref doesn't work anymore.
+\usepackage[framed,amsmath,thmmarks]{ntheorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page Layout
+% http://en.wikibooks.org/wiki/LaTeX/Page_Layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Change margins, papersize, etc of the document
+\usepackage[
+  left=28mm,% equal margins for screen reading
+  right=28mm,
+  top=25mm,% extra room for running headers
+  bottom=20mm,
+  marginparwidth=20mm,% keep existing TODO notes readable
+  marginparsep=4mm,
+  headheight=14pt,% sufficient for the small running headers
+  ]{geometry}
+% Separate paragraphs with space instead of a first-line indent.
+\usepackage[skip=0.5\baselineskip,indent=0pt]{parskip}
+% Modify how \chapter, \section, etc. look
+% The titlesec package is very configureable
+\usepackage{titlesec}
+% Chapter headings: title, oversized grey number, and a rule below.
+\newlength{\AAUChapterNumberWidth}
+\newcommand{\AAUChapterHeading}[1]{%
+  \settowidth{\AAUChapterNumberWidth}{{\fontsize{80}{80}\selectfont\thechapter}}%
+  \raisebox{12pt}{%
+    \parbox[b]{\dimexpr\linewidth-\AAUChapterNumberWidth-6mm\relax}{%
+      \raggedright\normalfont\fontsize{28}{34}\selectfont #1\par
+    }%
+  }%
+  \hspace{6mm}%
+  {\color{black!30}\fontsize{80}{80}\selectfont\thechapter}%
+}
+\titleformat{\chapter}[block]
+  {\normalfont}{\relax}{0pt}{\AAUChapterHeading}
+  [\vspace{4pt}{\color{black!45}\titlerule[0.6pt]}]
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\fontsize{28}{34}\selectfont\filleft}{}{0pt}{}
+  [\vspace{6pt}{\color{black!45}\titlerule[0.6pt]}]
+\titlespacing*{\chapter}{0pt}{-5mm}{20pt}
+\titleformat*{\section}{\normalfont\Large\bfseries}
+\titleformat*{\subsection}{\normalfont\large\bfseries}
+\titleformat*{\subsubsection}{\normalfont\normalsize\bfseries}
+%\titleformat*{\paragraph}{\normalfont\normalsize\bfseries}
+%\titleformat*{\subparagraph}{\normalfont\normalsize\bfseries}
+
+% Screen layout: chapters may start on any page; no inserted blank pages.
+\let\cleardoublepage\clearpage
+
+% Change the headers and footers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} %delete everything
+\renewcommand{\headrulewidth}{0pt} %remove the horizontal line in the header
+\fancyhead[L]{\small\nouppercase\leftmark} %chapter title on every page
+\fancyhead[R]{\thepage} %page number in the same position on every page
+% Do not stretch the content of a page. Instead,
+% insert white space at the bottom of the page
+\raggedbottom
+% Enable arithmetics with length. Useful when
+% typesetting the layout.
+\usepackage{calc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography
+% http://en.wikibooks.org/wiki/LaTeX/Bibliography_Management
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{csquotes}
+\usepackage[backend=biber,
+  bibencoding=utf8,
+  style=numeric-comp
+  ]{biblatex}
+\addbibresource{bib/mybib.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Misc
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Add bibliography and index to the table of
+% contents
+\usepackage[nottoc]{tocbibind}
+% Add the command \pageref{LastPage} which refers to the
+% page number of the last page
+\usepackage{lastpage}
+% Add todo notes in the margin of the document
+\usepackage[
+%  disable, %turn off todonotes
+  colorinlistoftodos, %enable a coloured square in the list of todos
+  textwidth=\marginparwidth, %set the width of the todonotes
+  textsize=scriptsize, %size of the text in the todonotes
+  ]{todonotes}
+\usepackage{acronym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Hyperlinks
+% http://en.wikibooks.org/wiki/LaTeX/Hyperlinks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Enable hyperlinks and insert info into the pdf
+% file. Hypperref should be loaded as one of the 
+% last packages
+\usepackage[pdfpagelabels=true]{hyperref}
+\hypersetup{%
+	plainpages=false,%
+	pdfauthor={Author(s)},%
+	pdftitle={Title},%
+	pdfsubject={Subject},%
+	bookmarksnumbered=true,%
+	colorlinks=false,%
+	citecolor=black,%
+	filecolor=black,%
+	linkcolor=black,% you should probably change this to black before printing
+	urlcolor=black,%
+	pdfstartview=FitH%
+}
+
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{positioning, calc, backgrounds, fit}
+\usepackage{cleveref}
+\usepackage{gensymb}

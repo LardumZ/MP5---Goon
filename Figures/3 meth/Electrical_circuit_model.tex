@@ -1,0 +1,103 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.6\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        thick,
+        wire/.style={
+            draw=blue!60!black,
+            thick
+        },
+        component/.style={
+            draw=blue!60!black,
+            fill=blue!8,
+            thick
+        },
+        terminal/.style={
+            circle,
+            draw=blue!60!black,
+            fill=white,
+            minimum size=0.35cm,
+            inner sep=0pt
+        }
+    ]
+
+    % Background
+    %\draw[
+    %    fill=blue!5,
+    %    draw=blue!40,
+    %    dashed,
+    %    rounded corners=4pt
+    %] (-0.8,-3.8) rectangle (9.8,1.8);
+
+    % Title
+    %\node[font=\large\bfseries] at (4.5,1.3)
+    %    {DC Motor -- Electrical Model};
+
+    % Input terminals
+    \node[terminal] (positive) at (0,0) {};
+    \node[terminal] (negative) at (0,-3) {};
+
+    % Armature resistance
+    \node[
+        component,
+        rectangle,
+        rounded corners=2pt,
+        minimum width=1.4cm,
+        minimum height=0.55cm
+    ] (Ra) at (2,0) {};
+
+    \node[above] at (Ra.north) {$R_a$};
+
+    % Input wire
+    \draw[wire] (positive.east) -- (Ra.west);
+
+    % Current direction
+    \draw[wire, ->] (Ra.east) --
+        node[below] {$i$} (4,0);
+
+    % Armature inductance
+    \draw[wire]
+        (4,0)
+        arc[start angle=180,end angle=0,radius=0.25cm]
+        arc[start angle=180,end angle=0,radius=0.25cm]
+        arc[start angle=180,end angle=0,radius=0.25cm]
+        arc[start angle=180,end angle=0,radius=0.25cm]
+        arc[start angle=180,end angle=0,radius=0.25cm];
+
+    \node at (5.25,0.65) {$L_a$};
+
+    % DC motor
+    \node[
+        component,
+        circle,
+        minimum size=1.6cm,
+        font=\LARGE
+    ] (motor) at (7.9,-1.5) {$M$};
+
+    % Motor terminals
+    \draw[component]
+        (7.65,-0.45) rectangle (8.15,-0.7);
+
+    \draw[component]
+        (7.65,-2.3) rectangle (8.15,-2.55);
+
+    % Wire from inductance to motor
+    \draw[wire] (6.5,0) -- (7.9,0)
+        -- (7.9,-0.45);
+
+    % Return wire
+    \draw[wire] (7.9,-2.55) -- (7.9,-3)
+        -- (negative.east);
+
+    % Applied voltage
+    \node at (0,-1.5) {$u$};
+
+    % Back electromotive force
+    \node[left] at (motor.west) {$e_b$};
+
+    \end{tikzpicture}%
+    }
+    \caption{Equivalent electrical circuit of a DC motor.}
+    \label{fig:DC_motor_electrical}
+\end{figure}

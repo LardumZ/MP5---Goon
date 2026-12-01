@@ -1,0 +1,195 @@
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        >=stealth,
+        thick,
+        block/.style={
+            draw=blue!60!black,
+            fill=blue!8,
+            rectangle,
+            rounded corners=2pt,
+            align=center,
+            minimum height=1cm,
+            minimum width=1.2cm
+        },
+        continuous/.style={
+            block,
+            draw=teal!60!black,
+            fill=teal!8,
+            align=center,
+            minimum width=2.2cm
+        },
+        converter/.style={
+            block,
+            draw=black!70,
+            fill=gray!10,
+            align=center,
+            minimum width=1.5cm
+        },
+        sum/.style={
+            draw=blue!60!black,
+            fill=white,
+            circle,
+            minimum size=0.8cm,
+            inner sep=0pt
+        },
+        signal/.style={
+            ->,
+            thick
+        }
+    ]
+
+    % ==================================================
+    % Background regions
+    % ==================================================
+    \draw[
+        fill=blue!5,
+        draw=blue!40,
+        dashed,
+        rounded corners=4pt
+    ] (-2.2,-5) rectangle (9,2);
+
+    \draw[
+        fill=teal!5,
+        draw=teal!40,
+        dashed,
+        rounded corners=4pt
+    ] (10,-5) rectangle (20.5,2);
+
+    \node[font=\large\bfseries] at (3.35,1.2)
+        {Discrete Time ($z$-domain)};
+
+    \node[font=\large\bfseries] at (15.3,1.2)
+        {Continuous Time ($s$-domain)};
+
+    % ==================================================
+    % Discrete-time controller
+    % ==================================================
+    \coordinate (input) at (-1.8,0);
+
+    \node[sum] (sum1) at (0,0) {};
+
+    % Same naming/style as discrete PID controller
+    \node[block] (integrator) at (2.5,0)
+        {$\displaystyle\frac{1}{s}$};
+
+    \node[block] (Ki) at (5,0) {$K_i$};
+
+    \node[sum] (sum2) at (7,0) {};
+
+    % FSF gain block
+    \node[block, minimum height=2cm] (K) at (7,-2.8) {$K$};
+
+    % ==================================================
+    % Interface blocks
+    % ==================================================
+    \node[converter, minimum height=1.2cm] (zoh) at (9.5,0)         
+        {DAC\\ZOH};
+
+
+    \node[converter, minimum height=2cm, minimum width=1.6cm] (adc) at (9.5,-2.8) {ADC\\$T_s$};;
+
+
+
+    % ==================================================
+    % Continuous-time blocks
+    % ==================================================
+    \node[continuous, minimum width=2.8cm] (actuator) at (13,0) {Actuator};
+    \node[continuous, minimum width=2.6cm] (plant) at (17,0) {Plant};
+
+    \coordinate (output) at (20,0);
+    \coordinate (feedback) at (19.,0);
+
+    % ==================================================
+    % Forward path
+    % ==================================================
+    \draw[signal] (input) --
+        node[above] {$R(z)$} (sum1.west);
+
+    \draw[signal] (sum1.east) --
+        node[above] {$E(z)$} (integrator.west);
+
+    \draw[signal] (integrator.east) -- (Ki.west);
+    \draw[signal] (Ki.east) -- (sum2.west);
+
+    \draw[signal] (sum2.east) --
+        node[above] {$U(z)$} (zoh.west);
+
+    \draw[signal] (zoh.east) --
+        node[above] {$U(t)$} (actuator.west);
+
+    \draw[signal] (actuator.east) -- (plant.west);
+
+    \draw[signal] (plant.east) --
+        node[above] {$\theta(t)$} (output);
+
+    % ==================================================
+    % Continuous measured states to transducer
+    % ==================================================
+    \draw[signal]
+        ([xshift=-0.8cm]plant.south) --
+        node[left] {$\omega$}
+        (16.2,-2.2) --
+        ([yshift=0.6cm]adc.east);
+
+    \draw[signal]
+        (plant.south) --
+        node[left] {$x_b$}
+        (17,-2.6) --
+        ([yshift=0.2cm]adc.east);
+
+    \draw[signal]
+        ([xshift=0.8cm]plant.south) --
+        node[left] {$v$}
+        (17.8,-3) --
+        ([yshift=-0.2cm]adc.east);
+
+    \draw[signal]
+        (feedback) --
+        (19,-3.4) --
+        ([yshift=-0.6cm]adc.east);
+
+
+    % ==================================================
+    % Sampler (ADC) -> FSF gain K
+    % ==================================================
+    \foreach \offset in {0.6,0.2,-0.2,-0.6}
+    {
+        \draw[signal]
+            ([yshift=\offset cm]adc.west) --
+            ([yshift=\offset cm]K.east);
+    }
+
+    % Negative state feedback into second summer
+    \draw[signal] (K.north) -- (sum2.south);
+
+    % ==================================================
+    % Outer feedback for theta(z)
+    % ==================================================
+    \coordinate (thetaBranch) at (8.3,-3.6);
+
+    \draw[signal] (thetaBranch) --
+        (8.3,-4.4) --
+        (0,-4.4) --
+        node[right] {$\theta(z)$}
+        (sum1.south);
+
+    % ==================================================
+    % Signs
+    % ==================================================
+    \node at (-0.5,-0.4) {$+$};
+    \node at (0.4,-0.4) {$-$};
+
+    \node at (6.5,-0.4) {$+$};
+    \node at (7.45,-0.4) {$-$};
+
+    % Branch points
+    \fill (feedback) circle (1.8pt);
+    \fill (thetaBranch) circle (1.8pt);
+
+    \end{tikzpicture}%
+    }
+    \caption{Discrete full state feedback controller.}
+    \label{fig:discrete_FSF}
+\end{figure}
