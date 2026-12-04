@@ -1,4 +1,4 @@
-\chapter{Controller design}\label{chap: controller design}
+\chapter{Controller design}\label{chap: controller design} \cite{franklin2020feedback}
 Based on the mathematical model derived in the previous chapter, this chapter focuses on the design of controllers for the pendulum system. The objective is to regulate the angular position by controlling the movable mass while ensuring stability and satisfying the specified performance requirements.
 
 Different control strategies are designed and evaluated in terms of rise time, settling time, overshoot and steady-state error, while considering the physical limitations of the system.
@@ -7,8 +7,29 @@ With the the constants determined, the state space model is shown in \cref{eq:st
 
 \begin{equation}
     \label{eq:state_space}
-    Skidadle skidoodle i will touch you noodle
-    % remember this insert A, B, C and D
+    \mathbf{A} = 
+    \begin{bmatrix}
+        0       & 1.0000   & 0        & 0       \\
+        0       & -48.3450 & 0        & 0       \\
+        0       & 0        & 0        & 1.0000  \\
+        94.7193 & 0        & -32.3584 & -1.2639
+    \end{bmatrix}
+    \qquad
+    \mathbf{B} = 
+    \begin{bmatrix}
+        0 \\
+        0.0431\\
+        0\\
+        0\\
+    \end{bmatrix}
+    \qquad
+    \mathbf{C} = 
+    \begin{bmatrix}
+        0\\
+        0\\
+        1\\
+        0\\
+    \end{bmatrix}
 \end{equation}
 
 
@@ -33,81 +54,98 @@ Where the open loop eigenvalues are shown in equation \cref{eq:ol_eigenvalues}
 \end{equation}
 
 
+
 \section{PID controller}\label{sec:pid}
 In this section a \ac{PID} Controller is designed based on the requirements specified in \cref{sec:requirements}. 
 
-The \ac{PID} controller consists of three terms: a proportional, 
-an integral and a derivative term. These terms determine the control 
-input based on the error between the measured angle and the reference 
-angle.
+The \ac{PID} controller consists of three terms: a proportional, an integral and a derivative term. These terms determine the control input based on the error between the measured angle and the reference angle.
 
-The \ac{PID} control equation in the Laplace domain is given by 
-\cref{eq:PID_general}, where $U(s)$ is the control input to the 
-plant, $E(s)$ is the error, and $C_{PID}(s)$ is the transfer function 
-of the controller.
+The \ac{PID} control equation in the Laplace domain is given by \cref{eq:PID_general}, where $U(s)$ is the control input to the plant, $E(s)$ is the error, and $C_{PID}(s)$ is the transfer function of the controller.
 
 \begin{equation}
     \label{eq:PID_general}
     U(s) = C_{PID} \hspace{1pt} E(s)
 \end{equation}
 
-The transfer function of the controller is expressed as seen in \cref{eq:C_PID} where $k_P$ is the proportional gain, $k_I$ is the integral gain, 
-and $k_D$ is the derivative gain.
+The transfer function of the controller is expressed as seen in \cref{eq:C_PID} where $k_P$ is the proportional gain, $k_I$ is the integral gain, and $k_D$ is the derivative gain.
 
 \begin{equation}
     \label{eq:C_PID}
     C_{PID}= k_P + \frac{k_I}{s} + k_D \hspace{1pt} s
 \end{equation}
 
-The proportional term generates a control action proportional to 
-the instantaneous error. The integral term compensates for 
-accumulated error over time and can eliminate steady-state error. 
-The derivative term responds to the rate of change of the error, 
-which can improve damping and reduce overshoot.
+The proportional term generates a control action proportional to the instantaneous error. The integral term compensates for accumulated error over time and can eliminate steady-state error. The derivative term responds to the rate of change of the error, which can improve damping and reduce overshoot.
 
-The error is defined in \cref{eq:error}, where $\theta(s)$ is 
-the measured pendulum angle and $R(s)$ is the reference angle.
+The error is defined in \cref{eq:error}, where $\theta(s)$ is the measured pendulum angle and $R(s)$ is the reference angle.
 
 \begin{equation}
     \label{eq:error}
     E(s) = \theta(s) - R(s)
 \end{equation}
 
-A block diagram of the continuous-time \ac{PID} controller in the 
-Laplace domain is presented in \cref{fig:continuous_pid}.
+A block diagram of the continuous-time \ac{PID} controller in the Laplace domain is presented in \cref{fig:continuous_pid}.
 
 \input{Figures/5 controller design/Continuous_PID}
 
 
 \subsection{Analysis of the open-loop system}
+To determine how the pendulum responds to the control input, the system is first considered with the feedback loop open. Let $G(s)$ denote the transfer function from the commanded actuator voltage $U(s)$ to the pendulum angle $\theta(s)$, as defined in \cref{eq:PID_plant}.
+
+\begin{equation}\label{eq:PID_plant}
+    G(s) = \frac{\theta(s)}{U(s)} = \mathbf{C} \, (s\,\mathbf{I} -\mathbf{A})^{-1} \, \mathbf{B} + \mathbf{D}
+\end{equation}
+
+The poles of $G(s)$ describe the natural response of the pendulum. Their locations indicate whether a disturbance decays over time and whether the response contains an oscillatory mode.
+
+For unity negative feedback, the closed-loop transfer function from the reference angle to the pendulum angle is given in \cref{eq:PID_closed_loop}.
+
+\begin{equation}\label{eq:PID_closed_loop}
+    \frac{\theta(s)}{R(s)}
+    = \frac{L(s)}{1+L(s)}
+\end{equation}
 
 
-\subsection{Optimizing the controller}
+\subsection{Tuning the controller}
+The gains $k_P$, $k_I$ and $k_D$ are selected based on the requirements in \cref{sec:requirements}. For a step in the reference angle, the response is evaluated using the settling time, overshoot and steady-state error. The steady-state error is defined in \cref{eq:PID_steady_state_error} and must remain within $\pm 1\degree$.
+
+\begin{equation}\label{eq:PID_steady_state_error}
+    e_{\mathrm{ss}}
+    = \lim_{t \to \infty} \bigl(r(t)-\theta(t)\bigr)
+\end{equation}
+
+The control voltage is evaluated together with the angle response. If the requested voltage exceeds the actuator limit, the applied voltage is limited by the actuator and the response can differ from that predicted by the linear closed-loop model.
 
 
 \subsection{Discrete PID Controller}
-To implement the \ac{PID} controller digitally on the experimental 
-setup, the continuous-time controller is discretized using a 
-sampling period $T_s$.
+To implement the \ac{PID} controller digitally on the experimental setup, the continuous-time controller is discretized using a sampling period $T_s$.
 
-A block diagram of the discrete-time \ac{PID} control system is 
-presented in \cref{fig:discrete_PID}. The controller operates 
-in the discrete-time domain, while the actuator and plant operate 
-in the continuous-time domain.
+A block diagram of the discrete-time \ac{PID} control system is presented in \cref{fig:discrete_PID}. The controller operates in the discrete-time domain, while the actuator and plant operate in the continuous-time domain.
 
-The discrete control signal is converted into a continuous-time 
-signal using a \ac{ZOH}, which maintains the control signal at a 
-constant value between consecutive sampling instants. This 
-relationship is expressed in \cref{eq:ZOH}.
+At sampling instant $n$, the measured pendulum angle $\theta(n)$ is compared with the reference angle $r(n)$. The sampled error is given by
+
+\begin{equation}\label{eq:PID_discrete_error}
+    e(n) = r(n) - \theta(n).
+\end{equation}
+
+Using backward Euler integration, the integral contribution is updated by adding $k_I T_s e(n)$ to its value from the previous sample. The derivative is approximated from the change in error over one sampling period. The resulting control law is given in \cref{eq:PID_discrete_control}.
+
+\begin{equation}\label{eq:PID_discrete_control}
+    \begin{aligned}
+        u_P(n) &= k_P e(n), \\
+        u_I(n) &= u_I(n-1) + k_I T_s e(n), \\
+        u_D(n) &= k_D \frac{e(n)-e(n-1)}{T_s}, \\
+        u(n)   &= u_P(n) + u_I(n) + u_D(n).
+    \end{aligned}
+\end{equation}
+
+The discrete control signal is converted into a continuous-time signal using a \ac{ZOH}, which maintains the control signal at a constant value between consecutive sampling instants. This relationship is expressed in \cref{eq:ZOH}.
 
 \begin{equation}
     \label{eq:ZOH}
     u(t) = u(nT_s), \qquad nT_s \leq t < (n+1)T_s
 \end{equation}
 
-where $T_s$ is the sampling period and $n$ is the sampling index. 
-The continuous output of the plant is subsequently sampled at 
-intervals of $T_s$ and fed back to the discrete-time controller.
+where $T_s$ is the sampling period and $n$ is the sampling index. The continuous output of the plant is subsequently sampled at intervals of $T_s$ and fed back to the discrete-time controller.
 
 \input{Figures/5 controller design/Discrete_PID}
 
@@ -126,7 +164,7 @@ Where the state-space form of the system is defined as in \cref{eq:FSF_state-spa
 
 \begin{equation}\label{eq:FSF_state-space}
   \begin{aligned}
-    \dot{\mathbf{x}} &= \mathbf{A}\mathbf{x} + \mathbf{B}u \\
+        \dot{\mathbf{x}} &= \mathbf{A}\mathbf{x} + \mathbf{B}u \\
     \theta &= \mathbf{C}\mathbf{x}
   \end{aligned}
 \end{equation}
@@ -156,7 +194,7 @@ If \cref{eq:dotx_i} is inserted into \cref{eq:FSF_Control_law}, the system can b
 
 \begin{equation}
     \label{eq:augmented_state-space}
-    \dot{x}_a
+    \dot{x}_a=
     \begin{bmatrix}
         \dot{\mathbf{x}} \\
         \dot{x}_i
@@ -195,6 +233,11 @@ This can be simplified by making an augmented A, B and K, as in \cref{eq:augment
     \begin{bmatrix}
         \mathbf{B} \\
         0
+    \end{bmatrix}
+    \qquad
+        \mathbf{C}_a =
+    \begin{bmatrix}
+        \mathbf{C} & 0
     \end{bmatrix}
     \qquad
     \mathbf{K}_a =
@@ -255,47 +298,65 @@ The first two poles are then calculated in \cref{eq:poles}, using the natural fr
 
 
 
-\subsection{Discrete Full-State Feedback}
-Since the \ac{FSF} controller is implemented on a computer, which runs in the discrete time domain it calculates a new control input at each sampling instant. The actuator and the pendulum operate in continuous time. A block diagram of the discrete \ac{FSF} controller connected to the continuous system can be seen in \cref{fig:discrete_FSF}.
+\subsection{Discrete Full-State Feedback} \cite{braslavsky_discrete_time_control,chen_state_space_discretization}
+The \ac{FSF} controller is implemented on a computer and calculates a new control input at each sampling instant. The actuator and the pendulum operate in continuous time. A block diagram of the discrete \ac{FSF} controller connected to the continuous system can be seen in \cref{fig:discrete_FSF}.
 
 \input{Figures/5 controller design/FSF_DISC}
 
 The discrete controller design is based on the augmented model from \cref{eq:augmented_state_space2}. To determine the discrete feedback gain, the control input $u(t)$ is kept as a separate input before applying the feedback law. The reference $r$ is set to zero for pole placement, since it does not affect the closed-loop poles. This gives the augmented system in \cref{eq:discrete_aug}.
 
 \begin{equation}\label{eq:discrete_aug}
-    \mathbf{\dot{x}_a}(t) = \mathbf{A_a} \hspace{1pt} \mathbf{x_a}(t) + \mathbf{B_a} \hspace{1pt} u(t)
+    \dot{\mathbf{x}}_a(t)
+    = \mathbf{A}_a \mathbf{x}_a(t) + \mathbf{B}_a u(t)
 \end{equation}
 
+At each sampling instant $nT$, the controller calculates the control input $u(nT)$, where $n$ is the sample index and $T$ is the sampling period. The zero-order hold keeps this input constant until the next sampling instant, as shown in \cref{eq:FSF_ZOH}.
+
 \begin{equation}\label{eq:FSF_ZOH}
-    u(t) = u(n \hspace{1pt} T)
+    u(t) = u(nT)
     \qquad
-    n \hspace{1pt} T \leq t < (n + 1) \hspace{1pt} T
+    nT \leq t < (n+1)T
 \end{equation}
+
+Solving \cref{eq:discrete_aug} over one sampling period with the input held constant gives \cref{eq:aug_disc_full}. The first term describes how the state at $nT$ evolves over one sampling period. The second term gives the contribution of the control input over the same period.
 
 \begin{equation}\label{eq:aug_disc_full}
     \mathbf{x}_a\bigl((n+1)T\bigr)
     = e^{\mathbf{A}_a T}\mathbf{x}_a(nT)
-    + \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau \, u(nT)
+    + \left(
+        \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau
+      \right) u(nT)
 \end{equation}
 
+Defining $\mathbf{x}_a(n) = \mathbf{x}_a(nT)$ and $u(n) = u(nT)$, the augmented model can be written in discrete time as shown in \cref{eq:aug_disc}.
+
 \begin{equation}\label{eq:aug_disc}
-    \mathbf{x}_a(n+1) = A_{a,d} \hspace{1pt} \mathbf{x}_a(n) + \mathbf{B}_{a,d} \hspace{1pt} u(n)
+    \mathbf{x}_a(n+1)
+    = \mathbf{A}_{a,d}\mathbf{x}_a(n) + \mathbf{B}_{a,d}u(n)
 \end{equation}
+
+The discrete system matrix $\mathbf{A}_{a,d}$ and input matrix $\mathbf{B}_{a,d}$ are obtained from \cref{eq:aug_disc_full} and are given in \cref{eq:disc_A_B}.
 
 \begin{equation}\label{eq:disc_A_B}
     \mathbf{A}_{a,d} = e^{\mathbf{A}_a T}
     \qquad
-    \mathbf{B}_{a,d} = \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau
+    \mathbf{B}_{a,d}
+    = \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau
 \end{equation}
+
+The discrete control law is given in \cref{eq:disc_control_law}, where $\mathbf{K}_{a,d}$ contains the feedback gains for the four original states and the integral state.
 
 \begin{equation}\label{eq:disc_control_law}
-    u(n)=-K_{a,d} \hspace{1pt} \mathbf{x}_a(n)
+    u(n) = -\mathbf{K}_{a,d}\mathbf{x}_a(n)
 \end{equation}
+
+Inserting \cref{eq:disc_control_law} into \cref{eq:aug_disc} gives the closed-loop system matrix $\mathbf{A}_{a,d}-\mathbf{B}_{a,d}\mathbf{K}_{a,d}$. To determine the desired eigenvalues of this matrix, each continuous pole $\lambda_i$ selected in the preceding section is mapped to a discrete pole $\lambda_{i,d}$ using \cref{eq:disc_eigen}.
 
 \begin{equation}\label{eq:disc_eigen}
-    \lambda_{i,d}=e^{\lambda_i\hspace{1pt}T}
+    \lambda_{i,d} = e^{\lambda_i T}
 \end{equation}
 
+For the two dominant poles in \cref{eq:poles}, this gives $\lambda_{1,d}=\lambda_{2,d}=e^{-0.5T}$. The remaining three poles are mapped in the same way. Provided the discrete augmented system is controllable, the gain vector $\mathbf{K}_{a,d}$ can then be calculated using Ackermann's formula from \cref{eq:ackermann}, with the discrete matrices from \cref{eq:disc_A_B} and the characteristic polynomial formed from the five desired discrete poles.
 
 
 

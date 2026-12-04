@@ -1,0 +1,51 @@
+The script checks each CSV file and removes unusable runs. It starts each fit at the first clear turning point after release, where the pendulum's speed is close to zero.
+
+Static equilibrium angles are used to estimate the mass moments. At rest, the relation between the angle and block position is
+\begin{equation}
+    \tan(\theta_e) =
+    \frac{m_p x_p + m_b x}{m_p y_p + m_b y_b},
+    \label{eq:angularstatic}
+\end{equation}
+where $m_b$ is the combined mass of the block and sled that move together, $m_p$ is the pendulum mass, $(x_p,y_p)$ is the pendulum centre-of-mass position relative to the pivot, and $x$ is the block position along the rail. Fitting this relation gives the two mass moments. They are estimated as combinations because the measurements do not determine each mass and distance on its own.
+
+For each swing, the script models the pendulum with
+\begin{equation}
+    I(x)\ddot{\theta} =
+    -B_\theta\dot{\theta}
+    + g(m_p y_p + m_b y_b)\sin\theta
+    - g(m_p x_p + m_b x)\cos\theta,
+    \label{eq:angulareom}
+\end{equation}
+where $I(x)$ is the rotational inertia about the pivot. The script uses this non-linear equation for one validation comparison. For parameter fitting, it instead predicts the angles with a linear state-space model formed at the horizontal-equilibrium position $x_0=-m_p x_p/m_b$.
+
+Three fits are compared. The \emph{Free} fit estimates all four parameter combinations from the swing recordings. The \emph{StaticFixed} fit uses the mass moments from the static measurements and estimates damping and inertia. The \emph{Combined} fit uses both types of measurements. The script tries several starting values and limits the effect of unusually large errors.
+
+For validation, the script compares the predictions from both models with the measured swings. Repetition 5 is kept out of the fitting objective and used for validation. The script reports angle error, period and decay. However, the angle offset was chosen after earlier inspection of the data, so this is not a fully independent validation. The sign choices and parameter limits are also provisional. Results and plots are saved beside the CSV files in an \texttt{Optimization\_results\_V6} folder.
+
+\subsection{Results}
+The fitted parameter combinations for the three methods are shown in \cref{tab:V6IdentificationResults}. The units are $\mathrm{N\,m\,s\,rad^{-1}}$ for $B_\theta$, $\mathrm{kg\,m}$ for each mass moment, and $\mathrm{kg\,m^2}$ for $J_0$.
+
+\begin{table}[h]
+    \centering
+    \small
+    \rowcolors{2}{gray!15}{white}
+    \begin{tabular}{l|rrrr}
+        \rowcolor{aaublue}
+        \w{Fit} & \w{$B_\theta$} & \w{$m_p x_p$} & \w{$m_p y_p+m_b y_b$} & \w{$J_{bo}+J_p+m_b y_b^2$} \\
+        \hline
+        Free & 0.9544 & -0.3780 & -1.9109 & 0.5800 \\
+        StaticFixed & 0.8570 & -0.3617 & -1.8667 & 0.5675 \\
+        Combined & 0.8950 & -0.3680 & -1.8857 & 0.5734 \\
+    \end{tabular}
+    \caption{Parameter combinations estimated by the V6 script.}
+    \label{tab:V6IdentificationResults}
+\end{table}
+
+
+
+
+
+
+
+
+

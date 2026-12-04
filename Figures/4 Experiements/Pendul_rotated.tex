@@ -240,7 +240,7 @@
             (-3.2,-\rodlength)
             -- (2.8,-\rodlength);
 
-        % Reference weight block
+        % Reference block
         \draw[
             draw=gray!50,
             fill=gray!20
@@ -273,14 +273,14 @@
                 (-2.4,-\rodlength)
                 -- (2.4,-\rodlength);
 
-            % Weight block
+            % Block
             \draw[mass]
                 ({\xb-\masswidth/2},-\rodlength)
                 rectangle
                 ({\xb+\masswidth/2},
                  {-\rodlength+\massheight});
 
-            % Weight block centre of mass
+            % Block centre of mass
             \coordinate (B)
                 at (\xb,
                     {-\rodlength+\massheight/2});
@@ -293,7 +293,7 @@
                 node[left] {$y_b$}
                 (-0.3,{-\rodlength+\massheight/2});
 
-            % Weight block position
+            % Block position
             \draw[dimension]
                 (0,{-\rodlength+\massheight/2}) --
                 node[above] {$x$}
@@ -386,7 +386,7 @@
 
             \end{tikzpicture}%
         }
-        \caption{Illustration of the CoM height of the weight block.}
+        \caption{Illustration of the CoM height of the block.}
         \label{fig:weight_com_height}
     \end{minipage}%
 \end{figure}

@@ -1,42 +1,17 @@
-\newpage\section{Optimization Script}
-This experiment characterizes the pendulum dynamics with the paddle submerged in water. The MATLAB identification script uses the measurements to estimate four parameter combinations for the model: the angular damping coefficient $B_\theta$, the horizontal mass moment $m_p x_p$, the combined vertical mass moment $m_p y_p+m_b y_b$, and the grouped rotational inertia $J_{bo}+J_p+m_b y_b^2$. The mass moments determine the gravitational torque and equilibrium angle, while the damping and inertia govern how the pendulum oscillates and decays. These combinations are estimated because the experiment does not independently identify every mass and distance. Static equilibrium angles measured at different block positions help determine the mass moments; the recorded swings are used to estimate the damping and inertia. The setup is shown in \cref{goon} and illustrated in \cref{fig:AngularDampingIllustation}.
+\newpage\section{Free-Oscillation}\label{sec:freeoscillation}
+With the paddle submerged in water, the experiment measures how the pendulum moves and slows down. The script uses the measurements to estimate four model parameters: angular damping $B_\theta$, two mass moments $m_p x_p$ and $m_p y_p+m_b y_b$, and the grouped inertia $J_{bo}+J_p+m_b y_b^2$. The mass moments affect the pendulum's balance and gravity, while damping and inertia affect its motion. Static angles at different block positions help estimate the mass moments; the swing recordings help estimate damping and inertia. The setup is shown in \cref{goon} and \cref{fig:AngularDampingIllustation}.
 
 \input{Figures/4 Experiements/PendulPaddleBasin} \todo{Add pic of setup}
 
-A rod and paddle are attached to the pendulum, with the paddle submerged in a basin beside the system. For each run the block is held at a fixed position, the pendulum is raised to \ang{30}, and the angle recording is started before the pendulum is released. The angle is recorded for 5 seconds as the pendulum swings.
+For each run the block is held at a fixed position, the pendulum is raised to \ang{30}, and the angle recording is started before the pendulum is released. The angle is recorded for 5 seconds as the pendulum swings.
 
 The reason it only records for 5 seconds is that the movement of the paddle in the basin generates waves that reflect off the ends of the basin, at around 5 seconds these waves start dominating, as seen in \cref{fig:why5seconds}. Notice how the amplitude stays roughly stable for about 2 seconds then actually increases again. 
 
 \begin{figure}[h]
     \centering
-    \includesvg[width=0.75\linewidth,inkscapelatex=false]{Figures/4 Experiements/why5seconds}
+    \includesvg[width=0.90\linewidth,inkscapelatex=false]{Figures/4 Experiements/why5seconds}
     \caption{Two runs that were run for longer than 5 seconds showing the wave flattening out and then increasing in amplitude.}
     \label{fig:why5seconds}
 \end{figure}
 
-\subsection*{Parameter identification}
-The script imports each CSV file, checks its time and position columns, excludes duplicate or unusable files, and finds the first reliable turning point after release. The fitting window begins at this turning point, where angular velocity is approximately zero, so the model starts from a consistent initial condition in order to avoid the human error inherent in the manual release and recording start.
-
-The static equilibrium angles provide an independent estimate of the mass moments. At rest, the angular velocity and acceleration are zero, so the equilibrium relation can be written as
-\begin{equation}
-    \tan(\theta_e) =
-    \frac{m_p x_p + m_b x}{m_p y_p + m_b y_b},
-    \label{eq:angularstatic}
-\end{equation}
-where $m_b$ is the block and slider mass, $m_p$ is the pendulum mass, $(x_p,y_p)$ is the pendulum centre-of-mass position relative to its pivot, and $(x,y)$ is the block position. A linear least-squares fit of $\tan(\theta_e)$ against $x$ gives estimates of the combined moments $m_p x_p$ and $m_p y_p + m_b y_b$. These combinations are fitted because the available measurements do not identify each mass and distance separately.
-
-For a run with the block held at position $x$, the script simulates the angular motion with
-\begin{equation}
-    I(x)\ddot{\theta} =
-    -B_\theta\dot{\theta}
-    + g(m_p y_p + m_b y_b)\sin\theta
-    - g(m_p x_p + m_b x)\cos\theta,
-    \label{eq:angulareom}
-\end{equation}
-where $B_\theta$ is the angular damping coefficient and $I(x)$ is the total rotational inertia about the pivot. The nonlinear model is integrated from the measured angle at the first turning point with zero initial angular velocity. A separate local fit to each run is also made to summarize its equilibrium, oscillation frequency and decay; these per-run fits are diagnostics, while the global fit uses all training traces together.
-
-The global identification compares three bounded nonlinear least-squares fits. The \emph{Free} fit estimates all four combinations from the dynamic traces. The \emph{StaticFixed} fit holds the two mass moments at their static estimates and fits the damping and inertia. The \emph{Combined} fit estimates all four combinations from both the dynamic traces and the static equilibrium angles. In the combined objective, each training run has equal total weight, and a pseudo-Huber loss reduces the influence of large angle residuals. Several initial guesses are tried for each fit to reduce dependence on a single starting point. The script reports parameter sensitivity and whether an estimate lies near its configured bounds; these diagnostics help show when the data weakly constrain a parameter.
-
-For controller comparison, the script also forms a single state-space matrix at the horizontal-equilibrium position $x_0=-m_p x_p/m_b$. At this position the inertia used in the matrix is constant, $I_0=J_{bo}+J_p+m_b y_b^2+m_bx_0^2$. The resulting linear model is compared with the nonlinear simulation on the same recorded traces.
-
-Repetition 5 is reserved for validation and is not included in the global fitting objective. The script compares predicted and measured angles using RMSE and $R^2$, and also compares the predicted period and logarithmic decrement with values from the local fits. Since the angle offset was provisionally set using previously inspected data, this validation is retrospective rather than a fully independent test. The angle sign, static measurement signs, offset and search bounds are assumptions that should be checked against the experiment; consequently, fitted values should be treated as provisional. Results, audit tables and plots are saved in an \texttt{Optimization\_results\_V6} folder beside the selected CSV files.
+The data collected was fed into the MATLAB script \texttt{fitFixedBlockRingdown.m}

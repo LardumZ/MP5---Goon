@@ -1,0 +1,251 @@
+\definecolor{wRed}{RGB}{209,67,62}
+\definecolor{wBlue}{RGB}{58,110,190}
+\definecolor{wGreen}{RGB}{52,148,88}
+\definecolor{wBrown}{RGB}{122,84,48}
+\definecolor{wYellow}{RGB}{226,190,50}
+\definecolor{wBlack}{RGB}{30,34,32}
+\definecolor{wOrange}{RGB}{200,70,10}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[
+    x=1cm, y=1cm, font=\sffamily\small,
+    device/.style={draw=gray!60, line width=0.8pt, rounded corners=4pt, fill=white},
+    daq/.style={draw=wBlack, line width=0.8pt, rounded corners=3pt, fill=gray!8},
+    wire/.style={line width=2.2pt, line cap=butt, line join=round},
+    title/.style={font=\sffamily\large\bfseries},
+    sub/.style={text=gray!70, font=\sffamily\footnotesize},
+    tag/.style={text=gray!70, font=\sffamily\scriptsize},
+    pin/.style={draw=wBlack, fill=white, line width=0.7pt},
+    pinlab/.style={font=\sffamily\scriptsize\bfseries},
+    resistor/.style={draw=wBlack, fill=white, line width=1pt}
+]
+\draw[device] (0.70,17.60) rectangle (6.16,16.04);
+\draw[device] (0.70,14.88) rectangle (6.16,12.60);
+\draw[device] (0.70,10.96) rectangle (2.78,8.50);
+\draw[device] (0.70,6.88) rectangle (6.16,3.28);
+\draw[device] (0.70,2.34) rectangle (6.16,0.94);
+\draw[device] (20.52,16.24) rectangle (25.76,12.86);
+\draw[daq] (11.86,16.94) rectangle (18.70,4.50);
+\filldraw[rounded corners=3pt,fill=wOrange!8,draw=wOrange,dashed,line width=0.8pt] (6.65,12.40) rectangle (9.72,15.10);
+\draw[wire,wRed] (1.60,16.04) -- (1.60,14.88);
+\draw[wire,wBlack] (4.34,16.04) -- (4.34,14.88);
+\draw[wire,wRed] (0.70,17.10) -- (0.30,17.10) -- (0.30,5.60) -- (0.70,5.60);
+\draw[wire,wBlack] (0.70,16.52) -- (0.50,16.52) -- (0.50,5.00) -- (0.70,5.00);
+\draw[wire,wRed] (2.26,3.28) -- (2.26,2.34);
+\draw[wire,wBlack] (3.64,3.28) -- (3.64,2.34);
+\draw[wire,wBlack] (6.16,13.20) -- (6.84,13.20);
+\draw[wire,wBlack] (8.48,13.20) -- (11.90,13.20);
+\draw[wire,wBlack] (9.32,13.20) -- (9.32,13.48);
+\draw[wire,wBlack] (9.32,14.88) -- (9.32,15.62) -- (11.90,15.62);
+\draw[resistor] (6.84,13.40) rectangle (8.48,13.00);
+\draw[resistor] (9.14,14.88) rectangle (9.56,13.48);
+\fill[wBlack] (9.32,13.20) circle (0.1);
+\node[anchor=center,font=\sffamily\footnotesize] at (7.66,12.72) {R1 27 k\(\Omega\)};
+\node[anchor=east,align=right,font=\sffamily\footnotesize] at (8.94,14.20) {R2\\5.6 k\(\Omega\)};
+\node[fill=white,draw=wOrange,line width=0.8pt,rounded corners=2pt,font=\sffamily\scriptsize\bfseries,text=wOrange,inner sep=2pt] at (8.15,15.10) {Inline divider};
+\draw[draw=wBlack,line width=0.8pt,rounded corners=3pt,fill=white] (4.06,11.96) rectangle (7.52,7.76);
+\node[anchor=center,font=\sffamily\footnotesize\bfseries] at (5.78,12.30) {Limit switch PCB};
+\draw[wire,wBlack] (11.90,15.00) -- (10.38,15.00) -- (10.38,11.50) -- (7.52,11.50);
+\draw[wire,wRed] (11.90,13.82) -- (10.74,13.82) -- (10.74,10.58) -- (7.52,10.58);
+\draw[wire,wRed] (11.90,11.44) -- (11.02,11.44) -- (11.02,9.42) -- (7.52,9.42);
+\draw[wire,wYellow] (11.90,12.62) -- (11.34,12.62) -- (11.34,5.60) -- (6.16,5.60);
+\draw[wire,wBlack] (11.90,12.04) -- (11.56,12.04) -- (11.56,5.00) -- (6.16,5.00);
+\draw[wire,gray!70] (11.90,9.06) -- (9.68,9.06) -- (9.68,4.40) -- (6.16,4.40);
+\draw[line width=0.9pt,white] (11.90,9.06) -- (9.68,9.06) -- (9.68,4.40) -- (6.16,4.40);
+\draw[wire,wRed] (6.16,3.82) -- (6.84,3.82);
+\draw[line width=0.8pt,gray!60] (6.16,3.82) -- (6.84,3.82);
+\node[anchor=west,tag] at (6.98,3.82) {Not used};
+\draw[wire,line width=1.6pt,wBrown] (2.78,10.58) -- (4.06,10.58);
+\draw[wire,line width=1.6pt,wRed] (2.78,10.08) -- (4.06,10.08);
+\draw[wire,gray!70] (2.78,9.48) -- (4.06,9.48);
+\draw[line width=0.9pt,white] (2.78,9.48) -- (4.06,9.48);
+\draw[wire,line width=1.6pt,wBlue] (2.78,8.88) -- (4.06,8.88);
+\draw[line width=0.8pt,wBlack] (4.46,10.58) -- (5.00,10.58);
+\draw[line width=0.8pt,wBlack] (4.46,10.08) -- (5.00,10.08) -- (5.00,10.58);
+\draw[line width=0.8pt,wBlack] (5.00,10.58) -- (7.12,10.58);
+\draw[line width=0.8pt,wBlack] (4.46,8.88) -- (5.00,8.88) -- (5.00,9.42);
+\draw[line width=0.8pt,wBlack] (4.46,9.42) -- (7.12,9.42);
+\draw[line width=0.8pt,wBlack] (7.12,11.50) -- (5.92,11.50) -- (5.92,11.30);
+\draw[line width=0.8pt,wBlack] (5.92,10.84) -- (5.92,10.58);
+\draw[resistor] (5.76,11.30) rectangle (6.08,10.84);
+\draw[pin] (4.06,10.80) rectangle (4.46,10.36); \node[pinlab] at (4.26,10.58) {1};
+\draw[pin] (4.06,10.30) rectangle (4.46,9.86); \node[pinlab] at (4.26,10.08) {2};
+\draw[pin] (4.06,9.64) rectangle (4.46,9.20); \node[pinlab] at (4.26,9.42) {3};
+\draw[pin] (4.06,9.10) rectangle (4.46,8.66); \node[pinlab] at (4.26,8.88) {4};
+\draw[pin] (7.12,11.72) rectangle (7.52,11.28); \node[pinlab] at (7.32,11.50) {1};
+\draw[pin] (7.12,10.80) rectangle (7.52,10.36); \node[pinlab] at (7.32,10.58) {2};
+\draw[pin] (7.12,9.64) rectangle (7.52,9.20); \node[pinlab] at (7.32,9.42) {1};
+\draw[pin] (7.12,8.96) rectangle (7.52,8.52); \node[pinlab] at (7.32,8.74) {2};
+\node[anchor=west,tag] at (4.12,8.34) {J3};
+\node[anchor=center,tag] at (7.32,10.06) {J1};
+\node[anchor=center,tag] at (7.32,7.98) {J2};
+\node[anchor=center,tag] at (6.60,11.74) {\acs{GND}};
+\node[anchor=center,tag] at (6.44,10.78) {\acs{SIG}};
+\node[anchor=center,tag] at (6.04,9.66) {+5 V};
+\node[anchor=east,tag] at (6.98,8.74) {n.c.};
+\node[anchor=east,align=right,font=\sffamily\scriptsize\bfseries] at (5.60,11.06) {R1\\10 k\(\Omega\)};
+\draw[wire,gray!70] (18.70,15.60) -- (19.66,15.60) -- (19.66,14.50) -- (20.52,14.50);
+\draw[line width=0.9pt,white] (18.70,15.60) -- (19.66,15.60) -- (19.66,14.50) -- (20.52,14.50);
+\draw[wire,wGreen] (18.70,14.72) -- (19.24,14.72) -- (19.24,13.88) -- (20.52,13.88);
+\draw[wire,wBrown] (18.70,11.16) -- (20.00,11.16) -- (20.00,13.24) -- (20.52,13.24);
+\node[anchor=west,title] at (1.04,17.10) {24 V distribution};
+\node[anchor=west,sub] at (1.04,16.52) {from bench supply, 24 V};
+\node[anchor=west] at (1.78,15.44) {+};
+\node[anchor=center] at (2.90,15.44) {24 V};
+\node[anchor=east] at (4.16,15.44) {\(-\)};
+\node[anchor=west,title] at (1.04,14.38) {Proximity sensor};
+\node[anchor=west,sub] at (1.04,13.80) {Inductive \(\cdot\) PNP \(\cdot\) \acs{NC} \(\cdot\) 24 V};
+\node[anchor=east] at (5.92,13.18) {signal};
+\node[anchor=center,align=center,font=\sffamily\footnotesize\bfseries] at (1.72,9.80) {Limit\\switches};
+\node[anchor=west,title] at (1.04,6.40) {MD13S driver};
+\node[anchor=west] at (1.04,5.82) {\(-\)};
+\node[anchor=center] at (1.70,5.30) {24 V};
+\node[anchor=west] at (1.04,4.78) {+};
+\node[anchor=east] at (5.92,5.58) {\acs{DIR}};
+\node[anchor=east] at (5.92,4.98) {\acs{GND}};
+\node[anchor=east] at (5.92,4.38) {\acs{PWM}};
+\node[anchor=east] at (5.92,3.78) {\acs{NC}};
+\node[anchor=west,tag] at (2.46,2.80) {MA};
+\node[anchor=west,tag] at (3.84,2.80) {MB};
+\node[anchor=west,title] at (1.04,1.86) {DC motor};
+\node[anchor=west,sub] at (1.04,1.32) {\(\sim\)0.7 A free running};
+\node[anchor=west,title] at (20.88,15.72) {Potentiometer};
+\node[anchor=west,sub] at (20.88,15.16) {10 k\(\Omega\) \(\cdot\) Bourns 6538S};
+\node[anchor=west] at (20.80,14.50) {\acs{GND}};
+\node[anchor=west] at (20.80,13.88) {Wiper};
+\node[anchor=west] at (20.80,13.24) {+5 V};
+\node[anchor=center,title] at (15.28,16.42) {\acs{NI} \acs{USB}-6216};
+\node[anchor=center,sub] at (13.20,0.36) {The stand is grounded to the bench supply};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,15.60) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,15.60) {49};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,15.60) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,15.00) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,15.00) {48};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,15.00) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,14.40) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,14.40) {47};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,14.40) {P0.3};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,13.82) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,13.82) {46};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,13.82) {P0.2};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,13.22) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,13.22) {45};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,13.22) {P0.1};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,12.62) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,12.62) {44};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,12.62) {P0.0};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,12.04) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,12.04) {43};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,12.04) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,11.44) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,11.44) {42};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,11.44) {+5 V};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,10.84) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,10.84) {41};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,10.84) {\acs{PFI} 15/P2.7};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,10.24) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,10.24) {40};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,10.24) {\acs{PFI} 14/P2.6};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,9.66) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,9.66) {39};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,9.66) {\acs{PFI} 13/P2.5};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (11.86,9.06) {};
+\node[anchor=west,text=wOrange,font=\ttfamily\bfseries] at (12.12,9.06) {38};
+\node[anchor=west,text=wBlack,font=\ttfamily\bfseries] at (12.80,9.06) {\acs{PFI} 12/P2.4};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,8.48) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,8.48) {37};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,8.48) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,7.88) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,7.88) {36};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,7.88) {\acs{PFI} 11/P2.3};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,7.28) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,7.28) {35};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,7.28) {\acs{PFI} 10/P2.2};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,6.70) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,6.70) {34};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,6.70) {\acs{PFI} 9/P2.1};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (11.86,6.10) {};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.12,6.10) {33};
+\node[anchor=west,text=gray!70,font=\ttfamily] at (12.80,6.10) {\acs{PFI} 8/P2.0};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (18.70,15.60) {};
+\node[anchor=east,text=wOrange,font=\ttfamily\bfseries] at (18.42,15.60) {28};
+\node[anchor=east,text=wBlack,font=\ttfamily\bfseries] at (17.82,15.60) {\acs{AI} \acs{GND}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (18.70,14.72) {};
+\node[anchor=east,text=wOrange,font=\ttfamily\bfseries] at (18.42,14.72) {16};
+\node[anchor=east,text=wBlack,font=\ttfamily\bfseries] at (17.82,14.72) {\acs{AI} 8};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,14.12) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,14.12) {15};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,14.12) {\acs{AI} 0};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,13.52) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,13.52) {14};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,13.52) {\acs{AO} \acs{GND}};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,12.92) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,12.92) {13};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,12.92) {\acs{AO} 1};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,12.34) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,12.34) {12};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,12.34) {\acs{AO} 0};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,11.74) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,11.74) {11};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,11.74) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (18.70,11.16) {};
+\node[anchor=east,text=wOrange,font=\ttfamily\bfseries] at (18.42,11.16) {10};
+\node[anchor=east,text=wBlack,font=\ttfamily\bfseries] at (17.82,11.16) {+5 V};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,10.56) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,10.56) {9};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,10.56) {\acs{PFI} 7/P1.7};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,9.96) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,9.96) {8};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,9.96) {\acs{PFI} 6/P1.6};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,9.36) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,9.36) {7};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,9.36) {\acs{PFI} 5/P1.5};
+\node[circle,draw=gray!70,fill=red!60!black,inner sep=1.4pt] at (18.70,8.76) {};
+\node[anchor=east,text=red!60!black,font=\ttfamily] at (18.42,8.76) {6};
+\node[anchor=east,text=red!60!black,font=\ttfamily](ns6) at (17.82,8.76) {no screw}; \draw[red!60!black,line width=0.5pt] (ns6.west) -- (ns6.east);
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,8.18) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,8.18) {5};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,8.18) {D \acs{GND}};
+\node[circle,draw=gray!70,fill=red!60!black,inner sep=1.4pt] at (18.70,7.58) {};
+\node[anchor=east,text=red!60!black,font=\ttfamily] at (18.42,7.58) {4};
+\node[anchor=east,text=red!60!black,font=\ttfamily](ns4) at (17.82,7.58) {no screw}; \draw[red!60!black,line width=0.5pt] (ns4.west) -- (ns4.east);
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,7.00) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,7.00) {3};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,7.00) {\acs{PFI} 2/P1.2};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,6.40) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,6.40) {2};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,6.40) {\acs{PFI} 1/P1.1};
+\node[circle,draw=gray!70,fill=white,inner sep=1.4pt] at (18.70,5.82) {};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (18.42,5.82) {1};
+\node[anchor=east,text=gray!70,font=\ttfamily] at (17.82,5.82) {\acs{PFI} 0/P1.0};
+\draw[dashed,gray!80,line width=0.9pt,rounded corners=6pt] (20.56,11.86) rectangle (25.76,0.70);
+\begin{scope}[shift={(25.46,1.28)}, rotate=90, transform shape]
+\draw[device] (0,0) rectangle (4.6,4.6);
+\draw[device] (5.8,0) rectangle (10,4.6);
+\draw[wire,wYellow] (4.6,3.6) -- (5.8,3.6);
+\node[anchor=east,font=\sffamily\footnotesize,text=black!85] at (4.35,3.6) {\textbf{VSS (\acs{GND})}};
+\node[anchor=west,font=\ttfamily\footnotesize\bfseries,text=wOrange] at (6.05,3.6) {\acs{GND}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (4.6,3.6) {}; \node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (5.8,3.6) {};
+\draw[wire,wBrown] (4.6,2.95) -- (5.8,2.95);
+\node[anchor=east,font=\sffamily\footnotesize,text=black!85] at (4.35,2.95) {\textbf{\acs{CLK}}};
+\node[anchor=west,font=\ttfamily\footnotesize\bfseries,text=wOrange] at (6.05,2.95) {D13 \(\cdot\) \acs{SCK}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (4.6,2.95) {}; \node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (5.8,2.95) {};
+\draw[wire,wBlue] (4.6,2.3) -- (5.8,2.3);
+\node[anchor=east,font=\sffamily\footnotesize,text=black!85] at (4.35,2.3) {\textbf{\acs{DO}}};
+\node[anchor=west,font=\ttfamily\footnotesize\bfseries,text=wOrange] at (6.05,2.3) {D12 \(\cdot\) \acs{CIPO}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (4.6,2.3) {}; \node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (5.8,2.3) {};
+\draw[wire,gray!70] (4.6,1.65) -- (5.8,1.65); \draw[line width=0.9pt,white] (4.6,1.65) -- (5.8,1.65);
+\node[anchor=east,font=\sffamily\footnotesize,text=black!85] at (4.35,1.65) {\textbf{\acs{CS}}};
+\node[anchor=west,font=\ttfamily\footnotesize\bfseries,text=wOrange] at (6.05,1.65) {D10 \(\cdot\) \acs{CS}};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (4.6,1.65) {}; \node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (5.8,1.65) {};
+\draw[wire,wRed] (4.6,1.0) -- (5.8,1.0);
+\node[anchor=east,font=\sffamily\footnotesize,text=black!85] at (4.35,1.0) {\textbf{+5 V}};
+\node[anchor=west,font=\ttfamily\footnotesize\bfseries,text=wOrange] at (6.05,1.0) {5V};
+\node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (4.6,1.0) {}; \node[circle,draw=gray!70,fill=wOrange!80!black,inner sep=1.4pt] at (5.8,1.0) {};
+\end{scope}
+\node[anchor=west,title] at (21.16,2.15) {Rotary encoder};
+\node[anchor=west,sub] at (21.16,1.65) {5 V supply};
+\node[anchor=west,title] at (21.16,10.8) {Arduino Uno R4};
+\node[anchor=west,sub] at (21.16,10.3) {\acs{USB} to \acs{PC}};
+\node[fill=white,font=\sffamily\scriptsize\bfseries,text=gray!70,inner sep=2pt] at (23.16,11.86) {Encoder system};
+\end{tikzpicture}%
+}

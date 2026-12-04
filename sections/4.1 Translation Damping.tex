@@ -1,11 +1,11 @@
-\section{Translation Damping}
-To determine the translation damping coefficient (\(B_x\)) the setup was held at \qty{0}{\degree}, a rope was tied to the sled mass on one end, a basket with weights on the other end, the wire was wrapped over a pulley. The experiment involved pulling the mass to the opposite end from the basket and letting go, thus allowing gravity to pull the basket down and along with it the sled mass. The time it took for the mass to move from one end of the rail to the other was then recorded using the limit switches as the start and stop signal.
+\section{Translation Damping}\label{sec:transdamp}
+The translational damping coefficient ($B_x$) was determined with the rail set to \qty{0}{\degree}. A rope connected the block and sled to a basket of test weights over a pulley. The block and sled were pulled to one end and released, the suspended load then pulled them along the rail. The limit switches acted as the start and stop for the time measurements. The measured times were analysed with the MATLAB script \texttt{fit\_Bx\_horizontal\_test.m}\cite{fit_Bx}
     
 \begin{figure}[h]
     \centering
     \begin{minipage}[c]{0.38\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Figures/4 Experiements/TransFrictionSetup.jpg}
+        \includegraphics[width=0.90\linewidth]{Figures/4 Experiements/TransFrictionSetup.jpg}
         \captionof{figure}{Picture showing the experimental setup used to determine the translational damping}
         \label{fig:transfricsetup}
     \end{minipage}
@@ -16,7 +16,7 @@ To determine the translation damping coefficient (\(B_x\)) the setup was held at
         \rowcolors{2}{gray!15}{white}
         \begin{tabular}{l|cccr}
             \rowcolor{aaublue}
-            \w{Weight} & \w{1.} & \w{2.} & \w{3.} & \w{Average} \\
+            \w{Test load mass} & \w{1.} & \w{2.} & \w{3.} & \w{Average} \\
             \hline
             \qty{1456.6}{\gram} & \qty{16.643}{\second} & \qty{16.194}{\second} & \qty{16.237}{\second} & \qty{16.358}{\second} \\
             \qty{1823.3}{\gram} & \qty{10.571}{\second} & \qty{10.442}{\second} & \qty{10.486}{\second} & \qty{10.499}{\second} \\
@@ -29,64 +29,54 @@ To determine the translation damping coefficient (\(B_x\)) the setup was held at
     \end{minipage}
 \end{figure}
 
-The motion of the sled is modelled as a mass subject to a constant driving force from the hanging weight, a viscous resistance proportional to speed, and a constant sliding resistance (Coulomb friction) \(F_c\) that opposes the motion. With the motor and lead screw mechanically disconnected, and assuming an ideal pulley, the equation of motion is
+The model includes the pull from the suspended test load, viscous resistance that grows with speed, and a constant sliding friction force $F_c$. With the motor and lead screw disconnected and an ideal pulley assumed, the equation of motion is
 \begin{equation}
-    (m_b + m_h)\,\ddot{x} = m_h g - B_x \dot{x} - F_c,
+    (m_b + m_t)\,\ddot{x} = m_t g - B_x \dot{x} - F_c,
     \label{eq:transeom}
 \end{equation}
 
-where \(m_b = \qty{5.540}{\kilogram}\) is the combined mass of the block and sled, \(m_h\) is the hanging mass, and \(g = \qty{9.81}{\metre\per\second\squared}\).
+where $m_b = \qty{5.540}{\kilogram}$ is the combined mass of the block and sled that move together in this test, $m_t$ is the suspended test-load mass, and $g = \qty{9.81}{\metre\per\second\squared}$.
 
-\subsection*{Steady-speed estimate}
-As a first estimate, the acceleration phase is neglected and the sled is assumed to travel at a constant average speed
+\subsection{Steady-speed estimate}
+For a first estimate, the acceleration of the block and sled is ignored and its average speed is calculated as
 \begin{equation}
     \bar{v} = \frac{L}{\bar{t}},
 \end{equation}
-where \(L = \qty{0.3855}{\metre}\) is the travel distance and \(\bar{t}\) is the average time from \cref{tab:TransFricResults}. Assuming that the measured average speed approximates the steady-state speed,\cref{eq:transeom} reduces to:
+where $L = \qty{0.3855}{\metre}$ is the distance travelled and $\bar{t}$ is the average time from \cref{tab:TransFricResults}. If this average speed is treated as the steady speed, \cref{eq:transeom} becomes:
 \begin{equation}
-    m_h g = F_c + B_x \bar{v},
+    m_t g = F_c + B_x \bar{v},
     \label{eq:steady}
 \end{equation}
-A linear least-squares fit of the weight force against \(\bar{v}\) gives \(B_x\) as the slope and \(F_c\) as the intercept. This yielded \(B_x = \textbf{\qty{267.78}{\newton\second\per\metre}}\) and \(F_c = \textbf{\qty{8.01}{\newton}}\) with \(R^2 = \textbf{0.9972}\), as shown in \cref{fig:transfricfit}.
+A linear fit of test-load force against $\bar{v}$ gives $B_x$ from the slope and $F_c$ from the intercept. This gives $B_x = \textbf{\qty{267.78}{\newton\second\per\metre}}$ and $F_c = \textbf{\qty{8.01}{\newton}}$, with $R^2 = \textbf{0.9972}$ (\cref{fig:transfricfunctions}).
 
-\subsection*{Transient estimate}
-Because the sled starts from rest, part of the travel time is spent accelerating, making the steady-speed estimate less accurate. This is corrected by solving Eq.~\eqref{eq:transeom} for release from rest, which gives the distance travelled as
+\subsection{Transient estimate}
+The block and sled start from rest, so they spend part of the run accelerating. To account for this, the script solves \cref{eq:transeom} for the distance travelled after release:
 
 \begin{equation}
     x(t) = v_{ss}\left[t + \tau\left(e^{-t/\tau} - 1\right)\right],
-    \quad v_{ss} = \frac{m_h g - F_c}{B_x},
-    \quad \tau = \frac{m_b + m_h}{B_x}.
+    \quad v_{ss} = \frac{m_t g - F_c}{B_x},
+    \quad \tau = \frac{m_b + m_t}{B_x}.
     \label{eq:transient}
 \end{equation}
-For a given pair \((B_x, F_c)\), the predicted travel time is the time at which \(x(t) = L\), found numerically for each hanging mass. The parameters were then found by minimising the sum of squared differences between the predicted and measured times over all 15 runs, using the steady-speed result as the initial guess. The parameters were constrained to \(B_x > 0\) and \(0 < F_c < \min(m_h g)\), the latter ensuring that the sled moves for all tested loads.
+For each suspended test load, the predicted travel time is found by solving $x(t)=L$. The script adjusts $B_x$ and $F_c$ to minimise the squared error across all 15 measured runs. It starts from the steady-speed estimates and limits both parameters to physically possible values.
 
-Using the steady-speed estimate as the initial guess, the parameters were optimized using the transient model. The resulting estimates were \(B_x = \textbf{\qty{267.78}{\newton\second\per\metre}}\) and \(F_c = \textbf{\qty{7.97}{\newton}}\), with an RMSE of \(\textbf{\qty{0.146}{\second}}\), the calculation for RMSE is shown in \eqref{eq:RMSE}.
+The transient fit gives \(B_x = \textbf{\qty{267.78}{\newton\second\per\metre}}\) and \(F_c = \textbf{\qty{7.97}{\newton}}\), with an \ac{RMSE} of \(\textbf{\qty{0.146}{\second}}\), the calculation for \ac{RMSE} is shown in \eqref{eq:RMSE}.
 
 \begin{equation}
     \label{eq:RMSE}
     \mathrm{RMSE} = \sqrt{\frac{1}{15} \sum_{i=1}^{5} \sum_{j=1}^{3} \left( t_{i,\mathrm{pred}} - t_{i,j} \right)^{2}}
 \end{equation}
 
-\subsection*{Contribution of each resistance term}
-The relative importance of the two resistance terms depends on speed. Using the fitted values, the viscous and constant terms contribute equally at
+\subsection{Contribution of each resistance term}
+The balance between the two friction forces depends on speed. With the fitted values, they are equal at
 \begin{equation}
     v_{eq} = \frac{F_c}{B_x} = \textbf{\qty{0.0299}{\metre\per\second}}.
 \end{equation}
-\cref{fig:transfricfunctions} shows the fitted friction components together with the experimental points.
+\cref{fig:transfricfunctions} compares the fitted friction forces with the experimental points.
 
 \begin{figure}[h]
     \centering
-    \begin{minipage}[t]{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/4 Experiements/DampingFit.png}
-        \caption{Hanging weight force versus average speed with the linear fit of Eq.~\eqref{eq:steady}.}
-        \label{fig:transfricfit}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/4 Experiements/TransFricFunctions.png}
-        \caption{Constant, viscous and total fitted resistance as functions of sled speed. The cross marks the speed at which the two terms contribute equally.}
-        \label{fig:transfricfunctions}
-    \end{minipage}
+    \includegraphics[width=0.90\linewidth]{Figures/4 Experiements/TransFricFunctions.png}
+    \caption{Constant, viscous and total fitted resistance as functions of block speed. The cross marks the speed at which the two terms contribute equally.}
+    \label{fig:transfricfunctions}
 \end{figure}

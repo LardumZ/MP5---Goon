@@ -1,10 +1,13 @@
 \chapter{Introduction}\label{ch:introduction}
-Large parts of the ocean are still left unexplored. Some of these places cannot be explored by manned vehicles due to factors such as the immense pressure of the deep ocean, or the lack of space for the manned vehicle to pass through tight spaces. Therefore, it is necessary to create \ac{AUV}s that can overcome the challenges faced by manned vehicles.
+Large parts of the ocean are still left unexplored. Some of these places cannot be explored by manned vehicles due to factors such as immense pressure of the deep ocean, or the lack of space for the manned vehicle to pass through tight spaces. Therefore, it is necessary to create \ac{AUV}s that can overcome the challenges faced by manned vehicles.
 
-A crucial part of an \ac{AUV} is the ability to angle its pitch, either for for pointing a camera at a desired place or to point towards a destination 
+A crucial part of an \ac{AUV} is the ability to angle its pitch, either for pointing a camera at a desired place or to navigate itself. One method of controlling pitch is to move an internal mass, thereby changing the vehicle’s centre of mass, resulting in gravitational moment. This mechanism is represented in figure\ref{fig:UBOOOT}.
 
-Accurate control of an underwater vehicle’s orientation is essential for maintaining a desired attitude during operation. One method of controlling pitch is to move an internal mass, thereby changing the vehicle’s centre of mass and the resulting gravitational moment. This principle forms the basis of the pitch mechanism developed within the Ægir project, an interdisciplinary student project concerned with the development of an autonomous underwater vehicle for maritime research.
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=0.90\linewidth]{Figures//1 Introduction/Uboooot.jpg}
+    \caption{Change of pitch by moving center of mass}
+    \label{fig:UBOOOT}
+\end{figure}
 
-The mechanism is represented by an experimental setup consisting of a pivoting rail and counterweight. A DC motor drives a lead screw that translates the counterweight along the rail, changing the balance of the assembly and consequently its pitch angle. A potentiometer measures the pitch angle, while an encoder provides information about the counterweight’s motion. The setup provides a platform for mathematical modelling, system identification and experimental evaluation of control methods.
-
-
+The mechanism is represented by an experimental setup consisting of a pendulum with a tangent rail at the bottom of the pendulum. A sled with a mounted block can then travel along the rail, which will result in the pendulum's centre of mass moving, thereby changing the pitch of the pendulum in reference to the stand that the pendulum i attached to.

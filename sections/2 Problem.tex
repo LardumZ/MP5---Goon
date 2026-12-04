@@ -53,7 +53,7 @@ In order to establish a consistent understanding of the terminology used through
                 A & Limit switches \\
                 B & Potentiometer \\
                 C & DC motor and gearbox \\
-                D & Quadrature encoder \\
+                D & Rotary encoder \\
                 E & Inductive sensor \\
                 \hline
             \end{tabular}
@@ -69,7 +69,7 @@ In order to establish a consistent understanding of the terminology used through
 The mechanical components are illustrated in \cref{fig:placement_of_components}. Each mechanical component is assigned a number (1-4), which corresponds to the identifiers shown in the figure.
 \paragraph{Block}\label{Block}
 
-The block is the translating mass of the system. Its position along the translational axis can be adjusted by the DC motor, allowing the position of the mass relative to the pendulum pivot to be controlled.
+The block is the primary translating mass of the system. Its position along the translational axis can be adjusted by the DC motor, allowing the position of the mass relative to the pendulum pivot to be controlled.
 
 \paragraph{Pendulum}\label{Pendulum}
 
@@ -80,28 +80,33 @@ The pendulum is the rotating component of the system. It is mounted on the machi
 The stand provides the supporting structure for the machine. It holds the mechanical assembly in place and provides a stable foundation for the movement of the block and pendulum.
 
 \paragraph{Sled}\label{Sled}
-
-The sled supports and guides the translational movement of the block along the machine. It provides the mechanical interface between the moving block and the supporting structure.
-
-In order to create an understanding of what the mechanical components are called when used later in this text, the above \cref{fig:placement_of_mech_comp} was made. Each primary mechanical component was given a number as seen in the figure.
+The sled is supported by the rails, with linear bearings reducing friction. It interfaces with the lead screw to provide translational movement. The block is mounted to the sled.
 
 \subsection{Electrical Components}
 The electrical components are illustrated in \cref{fig:placement_of_components}. Each electrical component is assigned a letter (A–E), which corresponds to the identifiers shown in the figure.
 
-\paragraph{End switches}\label{Limit switches}
-The end switches' function is to ensure that the block does not travel beyond its designated length.
+\paragraph{The limit switches}\label{Limit switches}
+are used to ensure that the block does not travel beyond its designated length. The switches used are two microswitches of the push-switch type. 
+These switches are among the most simple electronic switches, with 3 connections, normally open, normally closed and common. The normally open switch is connected to the common which results in current flowing through it as long as the button is in a neutral state. Meanwhile the normally closed terminal isn't connected to the common terminal, until the button is pressed so current only flows through when the button is in it's activated position.\cite{Elecrow_2023b}
 
-\paragraph{Potentiometer}\label{Potentiometer}
-The Potentiometer's function is to measure the angle of the pendulum in reference to the legs.
+For this setup, the common terminal is connected to 5V power and the normally closed is connected to the analog input of the \ac{DAQ} so when the carriage reaches the end of it's designated length, a current will flow through the switch and into the analog input giving a 1 signal, which in the code shuts off the motor, so it doesn't cause irreversible damage.\cite{Elecrow_2023b}
 
-\paragraph{DC motor and gearbox}\label{DC motor and gearbox}
-The motor's function is to rotate the axel that makes the block move.
+\paragraph{The potentiometer}\label{Potentiometer} Is used to measure the angle of the pendulum in reference to the stand. There are various types of potentiometers but the one utilized on the rig is a rotary potentiometer. This type of potentiometer consists of a housing which contains the wiper as well as the resistive strip. It has three connection pins on the back of the housing. Left one is for \qty{5}{\volt} power, middle pin is for the wiper output and the right pin is ground.\cite{Marriott_2025}
 
-\paragraph{Quadrature encoder}\label{Quadrature encoder}
-The Quadrature encoder's function is to measure the rotational and its direction of the DC motor.
+The potentiometer works by sending a current through the resistive strip, usually made of carbon or metal film. The further the current has to flow through the strip, the more resistance it meets. This means that as the wiper moves further to the opposite side of the power input, the voltage will drop. This varying voltage can be used by measuring the output voltage of the wiper and calculating the angle from the voltage output at the current position.\cite{Marriott_2025}
 
-\paragraph{Inductive sensor}\label{Inductive sensor}
-The Inductive sensor's function is to give a signal when the pendulum is at \(0^\circ\) compared to the legs.
+\paragraph{The DC motor and gearbox}\label{DC motor and gearbox}
+are crucial parts of the rig, and are responsible for rotating the axle that makes the block move. The motor used on this setup is a brushed DC motor with a maximum torque and rotational speed of 0.18 Nm and 3000 RPM respectively, at \qty{24}{\volt} and 4 A.
+Being a brushed motor means that it has carbon brushes that signal a commutator when the poles have to change to keep the motor running. These carbon brushes are physically touching the rotating electromagnet causing them to wear out after extended time of use. For this setup, the wear of the brushes aren't significant since the motor is only run in small bursts which means better longevity due to less heat from the friction of the brushes.\cite{AdvancedMotionControls_2026}\cite{Transtecno_2026}
+
+\paragraph{The rotary encoder}\label{Rotary encoder}
+is attached to the back of the DC motor's shaft and it's main function is to measure the rotational speed as well as direction of rotation. 
+The encoder used is an absolute magnetic rotary encoder. It consist of a housing, PCB and permanent magnet that is attached directly to the DC motor's shaft. It determines the angular position of a shaft by measuring the direction of the magnetic field. A sensor that is placed directly onto the PCB contains magnetic sensing elements which are typically Hall elements. As the magnet rotates the Hall elements will produce two signals that are proportional to the sine and cosine of the rotation angle. These two signals are \ang{90} out of phase. The rotational angle is then computed on the PCB and the output into the Arduino serial terminal\cite{broadcom2026aeat}
+
+\paragraph{The inductive sensor}\label{Inductive sensor}
+is mounted on the stand at the neutral point of the pendulum. It's function is to give a signal when the pendulum is at \(0^\circ\) compared to the stand. 
+The inductive sensor consists of a housing, LC oscillator, capacitor as well as a power source coming out of the back of the housing. The LC oscillator contains a inductive copper coil. The purpose of the oscillator is to generate an oscillating magnetic field at a constant frequency.\cite{KEYENCE_2025}
+As a metal target approaches the sensor, the induction current flow increases which causes the load on the oscillator to increase. When the target is in front of the target the oscillation will stop giving a 0 signal. This signal is then sent through to the \ac{DAQ} which is programmed to give a visual marker in the LabView program.\cite{KEYENCE_2025}\cite{Gtric_2025}
 
 \subsection{Components within the electrical box}
 \textbf{DAQ}\label{DAQ}
@@ -114,43 +119,20 @@ The motor controller's function is to convert signals from the \ac{DAQ} into a r
 In an effort to solve the various issues identified a few changes where made to the components and setup of the system.
 
 \textbf{Power and control box}
-There's been a few changes in the box since some of the existing PCB's had no purpose and wasn't connected to anything on the setup, while others were unnecessary. First off there was a \qtyrange{24}{5}{\volt} step down board that was likely meant for some of the \qty{5}{\volt} sensors, but wasn't connected. A decision was made to exclude the board entirely since the \ac{DAQ} had enough \qty{5}{\volt} outputs to power every component that uses \qty{5}{\volt} power.
-
-Then there was a secondary power and signal distribution board that distributed \qty{5}{\volt} power from the \qty{5}{\volt} step-down board as well as signal cables from motor and sensor to the \ac{DAQ}. This board was also excluded since the previous decision regarding the step-down board rendered it obsolete and the signal cables could be connected directly to the \ac{DAQ} whereas before, they were connected to the screw terminals of the distribution board and then cables coming from the exact same screw terminals went into the \ac{DAQ}.
-All \qty{5}{\volt} connections that were lying unconnected in the box were then moved to the \ac{DAQ}'s \qty{5}{\volt} outputs and a few new wiring holes were made on the box to keep the cables neat and give an better overview of the cable connections.
-
-The induction sensor's connections were also moved. It was partly connected to the excluded \qty{5}{\volt} distribution board even though it requires \qty{24}{\volt}. The power and ground connections were moved from the excluded board to the \qty{24}{\volt} distribution board and the signal cable was moved to the \ac{DAQ}'s digital input. 
-The signal cable was also modified by applying an inline divider with resistors since the \ac{DAQ}'s digital input is limited to a maximum of \qty{5.25}{\volt}. The first resistor has a resistance of \qty{27}{\kilo\ohm} and the second \qty{5.6}{\kilo\ohm}. The ratio between the two resistors reduces the \qty{24}{\volt} output to approximately \qty{4.1}{\volt} before it goes into the terminal.
-
-The \qty{5.6}{\kilo\ohm} resistor ensures that a small amount of current flows to DGND. Without this connection, no current can flow through the \qty{27}{\kilo\ohm} resistor which would result in the full \qty{24}{\volt} going directly into the \ac{DAQ}.
-
 \begin{figure} [h]
     \centering
-    \includegraphics[width=0.5\linewidth]{Figures/2 problem/Inline-Divider.pdf}
-    \caption{The inline divider and the respective connections}
-    \label{fig:2.1}
-\end{figure}
-
-A wiring diagram of the final power and control box can be found in \cref{fig:wiringdiag}.
-
-
-\begin{figure} [h]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figures/2 problem/Pendulum-Rig-Wiring.pdf}
+    \input{Figures/2 problem/Pendulum-Rig-Wiring.tex}
     \caption{Wiring diagram of final setup}
     \label{fig:wiringdiag}
 \end{figure}
 
-The motor-driver, rotary encoder and potentiometer were all connected to the previous secondary distribution board but since the signal connections went from the sensors into the board and then directly from the board to the \ac{DAQ}, a decision was made to move all these signal cables directly into the \ac{DAQ}. ælThis ensures fewer points of failure since they're not going through a board before going into the \ac{DAQ} and since the \ac{DAQ} has enough signal terminals as well as \qty{5}{\volt} power supply, it was deemed unnecessary to run them through a secondary board.
+The power and control box was modified to simplify the wiring and remove unused boards. The unconnected \qty{24}{\volt}-to-\qty{5}{\volt} converter was removed because the \ac{DAQ} provides enough \qty{5}{\volt} outputs for the components that require them. The secondary distribution board was also removed, and the \qty{5}{\volt} connections were routed directly to the \ac{DAQ}. New holes were made in the box to keep the wiring organized. A unified wiring diagram of the final setup is shown in \cref{fig:wiringdiag}.
+
+The motor-driver, rotary encoder, and potentiometer were previously connected through the secondary distribution board. The motor-driver and potentiometer signal cables were rerouted directly to the \ac{DAQ}, reducing intermediate connections and potential points of failure. The secondary board was removed because the \ac{DAQ} has enough signal terminals and \qty{5}{\volt} outputs for the components that require them.
 
 All the prototype PCBs were also re-soldered since the old existing solder wasn't secure and boards where solder was used to connect multiple copper lanes were changed to having a copper thread running across the lanes to ensure stronger connections.
-Since the new rotary encoder, \ref{RotEnc} outputs data too frequently for the DAQ to pick up, an Arduino had to be used in conjunction with the DAQ. The encoder's connection are moved to the Arduino while the other sensors stay connected to the DAQ.
-\begin{figure} [h]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Figures/2 problem/Arduino-Encoder-Wiring.pdf}
-    \caption{Wiring diagram of the connections between Arduino and the encoder}
-    \label{fig:ArduDiaphram}
-\end{figure}
+
+The \ac{DAQ} cannot guarantee that the high level of its clock signal reaches the minimum voltage required by the rotary encoder. Therefore, the encoder was connected to an Arduino Uno R4. Its wiring is shown in \cref{fig:wiringdiag}.
 
 \textbf{Rig}
 The rig has gone through a few changes to increase stability and data reliability.
@@ -158,28 +140,28 @@ The first problem that was found on the rig was a coupling that connected the DC
 To remedy this, a new coupling was drawn and production of a aluminium coupling was requested. After tests, the new coupling does not show any meaningful deadzones.
 
 While working on the rig there was a noticeable instability issue with the stand. When the pendulum was in motion, the stand would translate sideways. The solution for this was a stabilizing beam that was welded to each side of the stand holding them together.
-A slip between the potentiometer and the pendulum was also discovered. This was caused due to a 3D-printed coupling that didn't have enough clamping force to keep the potentiometer wiper from slipping when the pendulum was in motion. The solution for this problem was a coupling that ensured a strong connection between the potentiometer and the pendulum, to eliminate slip.
-\label{RotEnc}It was also necessary to replace the old rotary encoder since no signal was received from it and after further investigation it was discovered that the PCB's connections had been burnt, possibly by either short-circuit or over-voltage. Therefore it was deemed damaged beyond repair.
+A slip between the potentiometer and the pendulum was also discovered. This was caused by a 3D-printed coupling that didn't have enough clamping force to keep the potentiometer wiper from slipping when the pendulum was in motion. The solution for this problem was a coupling that ensured a strong connection between the potentiometer and the pendulum, to eliminate slip.
+\label{RotEnc}It was also necessary to replace the old rotary encoder since no signal was received from it and after further investigation it was discovered that the PCB's connections had been burnt, possibly by either short-circuit or over-voltage. Therefore it was deemed damaged beyond repair. The new encoder is magnetic rather than optical.
 
 \section{Definition of the problem}
 
 \subsection{System requirements}\label{sec:requirements}
 In order to access whether an experimental system can be deemed a success, a number of requirements have to be set up. These requirements should be representative of the needs that an actual product should meet. 
 
-\textbf{Stability}
+\textbf{Stability}\newline
 The system must have a stable response to ensure predictability.
 
-\textbf{Overshoot}
-Overshoot needs to be avoided due the possibility of the \ac{AUV} carrying a camera that needs to be able to settle at the reference point and not being disturbed by oscillations. If oscillations are avoided, unnecessary mechanical stresses will also be minimised. Therefore the system needs to be critically dampened. Therefore, it was determined that the requirement will have a numerical value ±1° overshoot. 
+\textbf{Overshoot}\newline
+Needs to be avoided due the possibility of the \ac{AUV} carrying a camera that needs to be able to settle at the reference point and not being disturbed by oscillations. If oscillations are avoided, unnecessary mechanical stresses will also be minimised. Therefore the system needs to be critically dampened. Therefore, it was determined that the requirement will have a numerical value ±1° overshoot. 
 
-\textbf{Rise time} 
+\textbf{Rise time}\newline 
 Through an experiment, it was found that the block can move one limit switch the the other in 3 seconds when using the DC motor. A safety margin of 33\% has been added in order to account for for the pendulum not moving as fast as the block. The requirement is therefore 4 seconds. 
 
-\textbf{Settling time}
+\textbf{Settling time}\newline
 The settling time has been set to a maximum of twice the the rise time. The requirement is therefore 8 seconds. 
 
-\textbf{Steady-State Error}
+\textbf{Steady-State Error}\newline
 The steady-state error has been has been set to ±1°.
 
-\textbf{Maximum motor voltage}
+\textbf{Maximum motor voltage}\newline
 The DC motor's stated maximum voltage has been set to 24 V in accordance with the manufacture's specifications.
