@@ -14,9 +14,9 @@ A mathematical model of the DC motor's electrical circuit, shown in \cref{fig:DC
     \sum u=0
 \end{equation}
 
-Kirchhoff's law, \cref{eq:kirchhoffs_law}, states that the sum of each voltage is equal to zero, based on this, \cref{eq: k-law-fill} can be derived.
+Kirchhoff's law, \cref{eq:kirchhoffs_law}, states that the sum of each voltage is equal to zero, based on this, \cref{eq:k-law-fill} can be derived.
 
-\begin{equation}\label{eq: k-law-fill}
+\begin{equation}\label{eq:k-law-fill}
     u-R_ai-L_a \dot{i}-e_b = 0
 \end{equation}
 
@@ -26,13 +26,13 @@ Where \textit{u} is the voltage in the motor, \textit{i} is the current. Further
 \end{equation}
 where $\omega_m$ is the angular velocity and $K_b$ is the back \ac{EMF} constant.
 
-To obtain the complete mathematical model for the electrical segment of the motor, \cref{eq:def_back EMF} will be substituted into \cref{eq: k-law-fill} and isolating u, thereby defining the electrical segment as \cref{eq:electrical_math}
+To obtain the complete mathematical model for the electrical segment of the motor, \cref{eq:def_back EMF} will be substituted into \cref{eq:k-law-fill} and isolating u, thereby defining the electrical segment as \cref{eq:electrical_math}
 
 \begin{equation}\label{eq:electrical_math}
     u=R_a\hspace{1pt}i+L_a\hspace{1pt}\dot{i}+K_b\hspace{1pt}\omega_m
 \end{equation}
 
-\subsection{Mechanical segment} \label{sec: Mech segment}
+\subsection{Mechanical segment} \label{sec:Mech_segment}
 The mechanical segment is represented by \cref{fig:DC_motor_mechanical}:
 
 \input{Figures/3 meth/DC_motor_Mechanical}
@@ -120,15 +120,15 @@ The mathematical model of the physical system is developed using the Lagrangian 
 \end{table}
 
 \subsection{Lagrangian}
-The Lagrangian is defined from the kinetic and potential energy of a system hereby giving \cref{eq:Lagrangian simple}
-\begin{equation} \label{eq:Lagrangian simple}
+The Lagrangian is defined from the kinetic and potential energy of a system hereby giving \cref{eq:Lagrangian_simple}
+\begin{equation} \label{eq:Lagrangian_simple}
     L=E_{kin}-E_{pot}
 \end{equation}
 
 The dynamic system consists of two \ac{DOF}. The first of which is the translational movement of the block along the lead screw. The block position rotates the pendulum around the pivot, defining the second \ac{DOF}. This makes the system coupled and both contribute to the kinetic and potential energy of the system. For this model, the origin of the coordinate system is located at the pivot of the pendulum. The generalized coordinates are defined as the translational position $x$ of the block and the angular displacement $\theta$ of the pendulum. Positive translational displacement is defined towards the right along the translational axis, while negative displacement is defined towards the left. The translational axis rotates with the pendulum. The physical system is oriented with the motor positioned on the left-hand side. Positive angular displacement is defined as counter clockwise rotation from the equilibrium orientation.
 
-Since both \ac{DOF}s contribute to potential- and kinetic energy, they will be divided into two segments and derived separately, thereby defining the Lagrangian as \cref{eq: lagrangian extended}
-\begin{equation}\label{eq: lagrangian extended}
+Since both \ac{DOF}s contribute to potential- and kinetic energy, they will be divided into two segments and derived separately, thereby defining the Lagrangian as \cref{eq:lagrangian_extended}
+\begin{equation}\label{eq:lagrangian_extended}
     L=(E_{kin.pen}+E_{kin.block})-(E_{pot.pen}+E_{pot.bLock})
 \end{equation}
 
@@ -155,43 +155,47 @@ The distance $r$ can be derived using the Pythagorean theorem with the use of $x
     J_{bo}=J_b+m_b\hspace{1pt}\left( x^2+y_b^{2} \right)
 \end{equation}
 
-Moving onto potential energy. The potential energy is given by \cref{eq: epot general}
-\begin{equation}\label{eq: epot general}
+Moving onto potential energy. The potential energy is given by \cref{eq:epot_general}
+\begin{equation}\label{eq:epot_general}
     E_{pot}=m\hspace{1pt} g \hspace{1pt} h
 \end{equation}
 
 The vertical displacements of the centres of mass, $h_p$ and $h_b$, depend on the angular displacement $\theta$. Additionally, $h_b$ depends on the translational position $x$ of the block. To establish general expressions for these displacements, trigonometric relationships are applied based on the geometrical representations shown in \cref{fig:pendulum_com_height} and \cref{fig:weight_com_height}.
 
-\input{Figures/4 Experiements/Pendul_rotated} %du kan ikke tvinge den til at være der fordi der ikke er plads på siden my guy, do you have eyes in your foreskin?
+\input{Figures/4 Experiements/Pendul_rotated}
 
-The resulting expressions for $h_b$ and $h_p$ are presented in \cref{eq: hb} and \cref{eq: hp}, respectively.
-\begin{equation}\label{eq: hb}
-    h_b=-y_b+y_b \hspace{1pt} cos(\theta)+ x \hspace{1pt} sin(\theta)
+The resulting expressions for $h_b$ and $h_p$ are presented in \cref{eq:hb} and \cref{eq:hp}, respectively.
+\begin{equation}\label{eq:hb}
+    h_b=-y_b+y_b \hspace{1pt} \cos(\theta)+ x \hspace{1pt} \sin(\theta)
 \end{equation}
 \vspace{-5pt}
-\begin{equation} \label{eq: hp}
-    h_p=-y_p+y_p \hspace{1pt} cos(\theta)+ x_p \hspace{1pt} sin(\theta)
+\begin{equation} \label{eq:hp}
+    h_p=-y_p+y_p \hspace{1pt} \cos(\theta)+ x_p \hspace{1pt} \sin(\theta)
 \end{equation}
 
-The definitions of $h_b$ and $h_p$, can now be substituted into \cref{eq: epot general}, hereby defining the potential energy for the pendulum and block in \cref{eq:epotblock_fill,eq: Epotpen_fill} respectively:
+The definitions of $h_b$ and $h_p$, can now be substituted into \cref{eq:epot_general}, hereby defining the potential energy for the pendulum and block in \cref{eq:epotblock_fill,eq:Epotpen_fill} respectively:
 \begin{equation}\label{eq:epotblock_fill}
-     E_{pot.block}= m_b\hspace{1pt} g\hspace{1pt} \left(-y_b+y_b \hspace{1pt} cos(\theta)+x_b \hspace{1pt} sin(\theta)\right)
+     E_{pot.block}= m_b\hspace{1pt} g\hspace{1pt} \left(-y_b+y_b \hspace{1pt} \cos(\theta)+x_b \hspace{1pt} \sin(\theta)\right)
 \end{equation}
 \vspace{-5pt}
-\begin{equation}\label{eq: Epotpen_fill}
-    E_{pot.pen}= m_p\hspace{1pt} g\hspace{1pt} \left(-y_p+y_p \hspace{1pt} cos(\theta)+x \hspace{1pt} sin(\theta)\right)
+\begin{equation}\label{eq:Epotpen_fill}
+    E_{pot.pen}= m_p\hspace{1pt} g\hspace{1pt} \left(-y_p+y_p \hspace{1pt} \cos(\theta)+x \hspace{1pt} \sin(\theta)\right)
 \end{equation}
 
-With the kinetic- and potential energy terms for both the block and the pendulum defined, the lagrangian can now be expressed as, \cref{eq: Lagrange_no_simplify}
+With the kinetic- and potential energy terms for both the block and the pendulum defined, the Lagrangian can now be expressed as, \cref{eq:Lagrange_no_simplify}
 
-\begin{equation}\label{eq: Lagrange_no_simplify}
+\begin{equation}\label{eq:Lagrange_no_simplify}
     \begin{aligned}
-        L= &\ \frac{1}{2}\hspace{1pt} (I(x) + \hspace{1pt} m_b \hspace{1pt} \dot{x}^2) \hspace{1pt} \dot{\theta}^2 -m_p\hspace{1pt} g \left(-y_p + y_p\hspace{1pt} cos(\theta)+x_p \hspace{1pt} sin(\theta)\right)\\
-        &\ \hspace{42pt} -m_b\hspace{1pt} g \left(-y_b + y_b \hspace{1pt} cos(\theta)+ x \hspace{1pt} sin(\theta)\right)
+        L ={}& \frac{1}{2}\hspace{1pt} J_p \hspace{1pt} \dot{\theta}^2
+        + \frac{1}{2} \hspace{1pt} m_b \hspace{1pt} \dot{x}^2 + \frac{1}{2} \left(J_{bo} + m_b \left(x^2+y_b^2\right)\right) \\
+        &- m_p\hspace{1pt} g \left(-y_p + y_p\hspace{1pt} \cos(\theta)
+        + x_p \hspace{1pt} \sin(\theta)\right) 
+        - m_b\hspace{1pt} g \left(-y_b + y_b \hspace{1pt} \cos(\theta)
+        + x \hspace{1pt} \sin(\theta)\right)
     \end{aligned}
 \end{equation}
 
-\section{Lagrange-Euler}\label{sec: Lagrange-Euler}
+\section{Lagrange-Euler}\label{sec:Lagrange-Euler}
 Lagrange-Euler utilizes the Lagrangian to determine the dynamics of the entire system. Lagrange-Euler is defined by, \cref{eq:Lagrange Euler def}
 \begin{equation}\label{eq:Lagrange Euler def}
     \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}\dot{q}} \right) - \left(\frac{\partial \hspace{1pt}L}{\partial \hspace{1pt} q} \right)=Q_j
@@ -207,30 +211,30 @@ The Lagrange-Euler equation for the angular variable is thereby defined in, \cre
     \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}\dot{\theta}} \right) - \left(\frac{\partial \hspace{1pt}L}{\partial \hspace{1pt} \theta} \right)=-B_{\theta} \hspace{1pt} \dot{\theta}
 \end{equation}
 
-The partial derivatives are derived separately. The first derivative to be defined is the angle $\theta$, \autoref{eq: angle derivative}.
-\begin{equation}\label{eq: angle derivative}
-    \frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}\theta} = -m_p \hspace{1pt} g \hspace{1pt} \left(x_p \hspace{1pt} cos(\theta)-y_p \hspace{1pt} sin(\theta)\right)-m_b \hspace{1pt} g \hspace{1pt} \left(x \hspace{1pt} cos(\theta) - y_b \hspace{1pt} sin(\theta)\right)
+The partial derivatives are derived separately. The first derivative to be defined is the angle $\theta$, \autoref{eq:angle derivative}.
+\begin{equation}\label{eq:angle derivative}
+    \frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}\theta} = -m_p \hspace{1pt} g \hspace{1pt} \left(x_p \hspace{1pt} \cos(\theta)-y_p \hspace{1pt} \sin(\theta)\right)-m_b \hspace{1pt} g \hspace{1pt} \left(x \hspace{1pt} \cos(\theta) - y_b \hspace{1pt} \sin(\theta)\right)
 \end{equation}
 
 
-The partial derivative with respect to the angular velocity $\dot{\theta}$ is derived in \autoref{eq: angular velocity derivative}, which was then differentiated with respect to time in \autoref{eq: angular velocity time}
-\begin{equation}\label{eq: angular velocity derivative}
-    \frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}=J_p \hspace{1pt} \dot{\theta} + J_{bo}\hspace{1pt} \dot{\theta}
+The partial derivative with respect to the angular velocity $\dot{\theta}$ is derived in \autoref{eq:angular velocity derivative}, which was then differentiated with respect to time in \autoref{eq:angular velocity time}
+\begin{equation}\label{eq:angular velocity derivative}
+    \frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}=\left(J_p + J_{bo} + m_b \left(x^2+y_b^2\right)\right) \dot{\theta}
 \end{equation}
 \vspace{-5pt}
-\begin{equation}\label{eq: angular velocity time}
-    \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}\right) = J_p \hspace{1pt} \ \ddot{\theta} + J_{bo} \hspace{1pt} \ddot{\theta} + 2 \hspace{1pt} m_b \hspace{1pt} x_b \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}
+\begin{equation}\label{eq:angular velocity time}
+    \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{\theta}}\right) = \left(J_p + J_{bo} + m_b \left(x^2+y_b^2\right)\right)\ddot{\theta}+ 2 \hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}
 \end{equation}
 
-The derivatives are substituted into the Lagrange-Euler formula and obtaining the following formula, \cref{eq: L-E angular}:
+The derivatives are substituted into the Lagrange-Euler formula and obtaining the following formula, \cref{eq:L-E angular}:
 
-\begin{equation}\label{eq: L-E angular}
-    \ddot{\theta} \left(J_{bo}+J_p+m_b \left(x^2+y_b^2\right)\right)+ 2\hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}+m_b \hspace{1pt} g\left(x \hspace{1pt} cos(\theta)-y_b \hspace{1pt} sin(\theta)\right) - \alpha(x,\theta) = -B_{\theta} \hspace{1pt} \dot{\theta}
+\begin{equation}\label{eq:L-E angular}
+    \ddot{\theta} \left(J_{bo}+J_p+m_b \left(x^2+y_b^2\right)\right)+ 2\hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}+m_b \hspace{1pt} g\left(x \hspace{1pt} \cos(\theta)-y_b \hspace{1pt} \sin(\theta)\right) - \alpha(x,\theta) = -B_{\theta} \hspace{1pt} \dot{\theta}
 \end{equation}
 
 By isolating the highest order term, $\ddot{\theta}$, an expression for the angular acceleration can be obtained, \cref{eq:thetaddotsol}.
 \begin{equation}\label{eq:thetaddotsol}
-    \ddot{\theta}=\frac{-B_{\theta} \hspace{1pt} \dot{\theta}+m_b \hspace{1pt} g \left(x \hspace{1pt} cos(\theta) - y_b \hspace{1pt} sin(\theta)\right)+m_p \hspace{1pt} g \left(x_p \hspace{1pt} cos(\theta) - y_p \hspace{1pt} sin(\theta)\right)+2 \hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}}{J_{bo}+J_p+m_b \left(x^2+y_b^2\right)}
+    \ddot{\theta}=\frac{-B_{\theta} \hspace{1pt} \dot{\theta}+m_b \hspace{1pt} g \left(x \hspace{1pt} \cos(\theta) - y_b \hspace{1pt} \sin(\theta)\right)+m_p \hspace{1pt} g \left(x_p \hspace{1pt} \cos(\theta) - y_p \hspace{1pt} \sin(\theta)\right)+2 \hspace{1pt} m_b \hspace{1pt} x \hspace{1pt} \dot{x} \hspace{1pt} \dot{\theta}}{J_{bo}+J_p+m_b \left(x^2+y_b^2\right)}
 \end{equation}
 
 \subsection{Translational variable}
@@ -243,7 +247,7 @@ Where $F_{lead}$ is the force of which the lead screw affect the block, while $B
 
 As done with the angular variable, the translational variable will also be derived separately. The first derivative to be defined is the position $x$, in \cref{lagrangeeulertranslational}.
 \begin{equation}\label{lagrangeeulertranslational}
-    \frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}x} = m_b \hspace{1pt} x \hspace{1pt} \dot{\theta} - m_b \hspace{1pt} g \hspace{1pt} sin(\theta)
+    \frac{\partial\hspace{1pt}L}{\partial \hspace{1pt}x} = m_b \hspace{1pt} x \hspace{1pt} \dot{\theta} - m_b \hspace{1pt} g \hspace{1pt} \sin(\theta)
 \end{equation}
 
 The partial derivative with respect to the velocity $\dot{x}$ is derived in \cref{eq:xdot}, which was then differentiated with respect to time in \cref{eq:xdotdot}
@@ -255,13 +259,12 @@ The partial derivative with respect to the velocity $\dot{x}$ is derived in \cre
     \frac{d}{d\hspace{1pt}t} \hspace{1pt} \left(\frac{\partial \hspace{1pt} L}{\partial \hspace{1pt} \dot{x}}\right) = m_b \hspace{1pt} \ddot{x}
 \end{equation}
 
-The derivatives defined in \cref{lagrangeeulertranslational} and \cref{eq:xdotdot} and substituted into the Lagrange-Euler formula, \cref{eq: L-E-trans}:
-\begin{equation} \label{eq: L-E-trans}
-    m_b \hspace{1pt} \ddot{x}-m_b \hspace{1pt} x \hspace{1pt} \dot{\theta} - m_b \hspace{1pt} g \hspace{1pt} sin(\theta) = -B_x \hspace{1pt} \dot{x}-F_{lead}
+The derivatives defined in \cref{lagrangeeulertranslational} and \cref{eq:xdotdot} and substituted into the Lagrange-Euler formula, \cref{eq:L-E-trans}:
+\begin{equation} \label{eq:L-E-trans}
+    m_b \hspace{1pt} \ddot{x}-m_b \hspace{1pt} x \hspace{1pt} \dot{\theta} - m_b \hspace{1pt} g \hspace{1pt} \sin(\theta) = -B_x \hspace{1pt} \dot{x}-F_{lead}
 \end{equation}
-
-Where $B_x$ was the translational damping, which additionally is the sum of the damping in the guide rails and Coulomb friction described as viscous damping. $F_{lead}$ was the external force applied by the leadscrew.
-It was discovered that the block would not move while the pendulum was held at an angle. This means that torque provided by the motor lock is stronger than the gravitational force acting on the block. Given this assessment, the gravitational term in equation \ref{eq: L-E-trans} can be neglected, thereby reducing the Lagrange-Euler equation for the translational variable to \cref{eq:L-E-trans-reduced}
+Where $B_x$ was the translational damping, which is the sum of the damping in the guide rails and Coulomb friction described as viscous damping. $F_{lead}$ was the external force applied by the leadscrew.
+It was discovered that the block would not move while the pendulum was held at an angle. This means that torque provided by the motor lock is stronger than the gravitational force acting on the block. Given this assessment, the gravitational term in equation \ref{eq:L-E-trans} can be neglected, thereby reducing the Lagrange-Euler equation for the translational variable to \cref{eq:L-E-trans-reduced}
 \begin{equation}\label{eq:L-E-trans-reduced}
       m_b \hspace{1pt} \ddot{x}-m_b \hspace{1pt} x \hspace{1pt} \dot{\theta}^2  = -B_x \hspace{1pt} \dot{x}+F_{lead}
 \end{equation}
@@ -271,7 +274,7 @@ The remaining variable to be determined in \cref{eq:L-E-trans-reduced} is $F_{le
     F_{lead} = \frac{2 \hspace{1pt} \pi \hspace{1pt} \tau_L}{P}
 \end{equation}
 
-As previously defined in \cref{sec: Mech segment}, $\tau_L$ is defined as the product of the motor constant $k_m$ and the current $i$. The current $i$ can be expressed by isolating $i$ in the previous \cref{eq:mech5} comes \cref{eq:voltge to i}
+As previously defined in \cref{sec:Mech_segment}, $\tau_L$ is defined as the product of the motor constant $k_m$ and the current $i$. The current $i$ can be expressed by isolating $i$ in the previous \cref{eq:mech5} comes \cref{eq:voltge to i}
 \begin{equation}\label{eq:voltge to i}
     U=R_a \hspace{1pt} i+k_m \hspace{1pt} \omega_m \quad\Longleftrightarrow \quad i=\frac{U-k_m\hspace{1pt}\omega_m}{R_a}
 \end{equation}
@@ -285,11 +288,11 @@ With $k_m$ being the motor constant, $R_a$ as the resistance and $P$ being the l
 
 The definition of $F_{lead}$ in \cref{eq:def F_lead} is substituted into Lagrange-Euler, where the highest order variable, $\ddot{x}$ was isolated, \cref{eq:xddot-sol}
 \begin{equation}\label{eq:xddot-sol}
-    \ddot{x} = \frac{m_b \hspace{1pt} x \hspace{1pt} \dot{\theta}^2-B_x \hspace{1pt} \dot{x} + \dfrac{2 \hspace{1pt} k_b \hspace{1pt} \pi \left(U-\frac{2 \hspace{1pt} k_b \hspace{1pt} \pi \hspace{1pt} \dot{x}}{P}\right)}{P \hspace{1pt} R}}{m_b}
+    \ddot{x} = \frac{m_b \hspace{1pt} x \hspace{1pt} \dot{\theta}^2-B_x \hspace{1pt} \dot{x} + \dfrac{2 \hspace{1pt} k_b \hspace{1pt} \pi \left(U-\dfrac{2 \hspace{1pt} k_b \hspace{1pt} \pi \hspace{1pt} \dot{x}}{P}\right)}{P \hspace{1pt} R}}{m_b}
 \end{equation}
 
 \subsection{Non-linear model}
-The derived equations found in section \ref{sec: Lagrange-Euler} are second order coupled differential equations. The system has four variables: $\dot{x}$ which is the block velocity, $\ddot{x}$ which is the block acceleration, $\dot{\theta}$, the angular velocity of the pendulum and $\ddot{\theta}$ being the angular acceleration. By assembling these variables on matrix-vector format comes the non-linear model for the block-pendulum dynamic system, \cref{eq:nonlinear-model}.
+The derived equations found in section \ref{sec:Lagrange-Euler} are second order coupled differential equations. The system has four variables: $\dot{x}$ which is the block velocity, $\ddot{x}$ which is the block acceleration, $\dot{\theta}$, the angular velocity of the pendulum and $\ddot{\theta}$ being the angular acceleration. By assembling these variables in matrix-vector format anon-linear model is obtained for the block-pendulum dynamic system, \cref{eq:nonlinear-model}.
 
 \begin{equation}
     \label{eq:nonlinear-model}
@@ -355,27 +358,27 @@ The non-linear mathematical model can now be expressed in state-space form as:
     \end{bmatrix}
 \end{equation}
 
-By substituting our x-parameters from equation\eqref{eq:state vector} into equation \cref{eq:nonlinear-model}, we get the individual state equations as first order differential equations.
+%By substituting our x-parameters from equation\eqref{eq:state vector} into equation \cref{eq:nonlinear-model}, we get the individual state equations as first order differential equations.
 
-\begin{equation} \label{eq: Ind-state}
-\begin{matrix} 
-    f_1=x_2\\
-    f_2=x_1x_4^2-\frac{B_x}{m_b}x_2+\frac{2\pi k_b}{m_bPR}(U-\frac{2\pi k_b}{P}x_2)\\
-    f_3=f_4\\
-    f_4=\frac{1}{I(x_1)}(-B_\theta x_4-2m_bx_1x_2x_4+g(m_by_b+m_py_p)\sin({x_3})-g(m_bx_1+m_px_p)\cos({x_3})
-\end{matrix}
-\end{equation}
+%\begin{equation} \label{eq:Ind-state}
+%\begin{matrix} 
+    %f_1=x_2\\
+    %f_2=x_1x_4^2-\frac{B_x}{m_b}x_2+\frac{2\pi k_b}{m_bPR}(U-\frac{2\pi %k_b}{P}x_2)\\
+    %f_3=f_4\\
+    %f_4=\frac{1}{I(x_1)}(-B_\theta x_4-%2m_bx_1x_2x_4+g(m_by_b+m_py_p)\sin({x_3})-g(m_bx_1+m_px_p)\cos({x_3})
+%\end{matrix}
+%\end{equation}
 
-Where the generalized mass moment of inertia defined as:
+Furthermore the generalized mass moment of inertia is defined as:
 
-\begin{equation} \label{eq: gen-mmoi}
+\begin{equation} \label{eq:gen-mmoi}
     I(x_1)=J_{bo}+J_p+m_b(x_1^2-y_b^2)
 \end{equation}
 
 \subsection{Determination of the Equilibrium Point}
-In order to linearize the model, the system will linearized around a  equilibrium point, meaning that both the translational and angular velocities must be equal to zero. Additionally pitch angle of the pendulum will also be equal to zero i.e. $\theta=0$. This will give the following state-vector where $\textbf{x}_0$ is the state-vector at equilibrium and $x_{1,0}$ is the translational position of the block. 
+In order to linearize the model, the system will be linearized around an equilibrium point, meaning that both the translational and angular velocities must be equal to zero. Additionally, pitch angle of the pendulum will also be equal to zero i.e. $\theta=0$. This will give the following state-vector where $\textbf{x}_0$ is the state-vector at equilibrium and $x_{1,0}$ is the position of the block. 
 
-\begin{equation}\label{eq: state-vector at eq}
+\begin{equation}\label{eq:state-vector at eq}
     \textbf{x}_0=
     \begin{bmatrix}
 x_{1,0}\\
@@ -385,41 +388,35 @@ x_{1,0}\\
 \end{bmatrix} 
 \end{equation}
 
-This will satisfy the following equation. 
+Which means that the following equation will be true. 
 
 \begin{equation}\label{eq:volecity=0}
-    \dot{\textbf{x}}_0=\textbf{f}(\textbf{x}_0,U_0)=\textbf{0}
-\end{equation}
-
-Substituting the equilibrium states into the fourth state equation yields:
-
-\begin{equation} \label{eq: 4th eq state sub}
-    0=-\frac{g(m_bx_{1,0}+m_p x_p)}{I(x_{1,0})}
-\end{equation}
-
-The position of the block at equilibrium is determined By isolating $x_{1,0}$, thus giving: 
-
-\begin{equation} \label{eq: iso x=0}
-    x_{1,0}=-\frac{m_p\, x_p}{m_b}
+    \dot{\textbf{x}}_0=\textbf{f}(\textbf{x}_0,U_0)=0
 \end{equation}
 
 The input voltage at equilibrium is determined by substituting the equilibrium states into the second state equation:
 
-\begin{equation} \label{eq: sub state second eq pt1}
-    0=\frac{2\pi k_b}{m_bPR}=U_0
+\begin{equation} \label{eq:sub state second eq pt1}
+    U_0=\frac{2\,\pi \,U\,k_b}{m_b\,P\,R}=0
 \end{equation}
 
-which gives
+Substituting the equilibrium states into the fourth state equation yields:
 
-\begin{equation}\label{eq: sub state second eq pt2}
-    U_0=0
+\begin{equation} \label{eq:4th eq state sub}
+    -\frac{g\,(m_b\,x_{1,0}+m_p \,x_p)}{I(x_{1,0})}=0
+\end{equation}
+
+The position of the block at equilibrium is determined By isolating $x_{1,0}$, thus giving: 
+
+\begin{equation} \label{eq:iso x=0}
+    x_{1,0}=-\frac{m_p\, x_p}{m_b}=0
 \end{equation}
 
 The complete equilibrium point will therefore be established as:
 
-\begin{equation} \label{eq: complete eq point}
+\begin{equation} \label{eq:complete eq point}
     \textbf{x}_0=\begin{bmatrix}
-        -\frac{m_px_p}{m_b}\\
+        -\frac{m_p\,x_p}{m_b}\\
         0\\
         0\\
         0
@@ -430,22 +427,22 @@ The complete equilibrium point will therefore be established as:
 The generalized mass moment of inertia at the equilibrium point is denoted as $I_0$:
 
 \begin{equation} \label{eq:gen mmoi at eq point}
-I_0=J_{bo}+J_p+\frac{m_p^2x_p^2}{m_b}+m_by_b^2
+I_0=J_{bo}+J_p+\frac{m_p^2\,x_p^2}{m_b}+m_b\,y_b^2
 \end{equation}
 
 \subsection{Linearization Using Jacobian Matrices}
-To linearize the non-linear state equations, a first-order Taylor series expansion is performed around the established equilibrium point:
+To linearize the non-linear state equations, Jacobian matrices based on first-order Taylor series expansion is performed around the established equilibrium point.
 
-\begin{equation} \label{eq: taylor on 1st eq point}
-\begin{aligned}
-\mathbf{f}(\mathbf{x},U)\approx{}&
-\mathbf{f}(\mathbf{x}_0,U_0)\\
-&+\left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}
-\right|_{\mathbf{x}_0,U_0}(\mathbf{x}-\mathbf{x}_0)\\
-&+\left.\frac{\partial\mathbf{f}}{\partial U}
-\right|_{\mathbf{x}_0,U_0}(U-U_0)
-\end{aligned}
-\end{equation}
+%\begin{equation} \label{eq:taylor on 1st eq point}
+%\begin{aligned}
+%\mathbf{f}(\mathbf{x},U)\approx{}&
+%\mathbf{f}(\mathbf{x}_0,U_0)\\
+%&+\left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}
+%\right|_{\mathbf{x}_0,U_0}(\mathbf{x}-\mathbf{x}_0)\\
+%&+\left.\frac{\partial\mathbf{f}}{\partial U}
+%\right|_{\mathbf{x}_0,U_0}(U-U_0)
+%\end{aligned}
+%\end{equation}
 
 As the state derivatives are equal to zero at equilibrium, the constant term is eliminated. By introducing the deviations from the equilibrium point:
 
@@ -457,20 +454,29 @@ As the state derivatives are equal to zero at equilibrium, the constant term is 
 
 The linearized state equations can be expressed as:
 \begin{equation}
-\Delta\dot{\mathbf{x}}=A\Delta\mathbf{x}+B\Delta U
+\Delta\dot{\mathbf{x}}=\textbf{A}\Delta\mathbf{x}+\textbf{B}\Delta U
 \end{equation}
 
-Where the system matrix $A$ and input matrix $B$ are obtained by evaluating their respective Jacobian matrices at the equilibrium point.
-
-The system matrix is established by partially differentiating each state equation with respect to each of the four states:
+Where the system matrix $A$ and input matrix $B$ are obtained by evaluating their respective Jacobian matrices at the equilibrium point. i.e. 
 
 \begin{equation}
-A= \label{eq: A partial }
-\left.
+    \textbf{A}=\left.\textbf{J}_{\mathbf{x}}\right|_0
+=\left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right|_0,\hspace{0.5cm}
+\textbf{B}=\left.\textbf{J}_U\right|_0
+=\left.\frac{\partial\mathbf{f}}{\partial U}\right|_0
+\end{equation}
+
+And the respective Jacobian matrices for $\textbf{x}$ and $U$ is: 
+
+%The system matrix is established by partially differentiating each state equation with respect to each of the four states:
+
+\begin{equation}
+\textbf{J}_{\mathbf{x}}=
+\frac{\partial\mathbf{f}}{\partial\mathbf{x}}
+=
 \begin{bmatrix}
 \frac{\partial f_1}{\partial x_1}&
 \frac{\partial f_1}{\partial x_2}&
-
 \frac{\partial f_1}{\partial x_3}&
 \frac{\partial f_1}{\partial x_4}\\[6pt]
 \frac{\partial f_2}{\partial x_1}&
@@ -485,118 +491,127 @@ A= \label{eq: A partial }
 \frac{\partial f_4}{\partial x_2}&
 \frac{\partial f_4}{\partial x_3}&
 \frac{\partial f_4}{\partial x_4}
-\end{bmatrix}
-\right|_{\mathbf{x}_0,U_0}
-\end{equation}
-
-As the first and third state equations are already linear, their partial derivatives are constant. Differentiating the second state equation with respect to the four states gives:
-
-\begin{equation} \label{eq: partial of second state}
-\begin{aligned}
-\frac{\partial f_2}{\partial x_1}&=x_4^2\\
-\frac{\partial f_2}{\partial x_2}&=-\frac{B_x}{m_b}
--\frac{4\pi^2k_b^2}{m_bP^2R}\\
-\frac{\partial f_2}{\partial x_3}&=0\\
-\frac{\partial f_2}{\partial x_4}&=2x_1x_4
-\end{aligned}
-\end{equation}
-
-When evaluated at equilibrium, the derivatives with respect to $x_1$ and $x_4$ become zero, as the angular velocity is equal to zero.
-
-For the fourth state equation, the generalized mass moment of inertia is dependent on $x_1$. Therefore, the quotient rule is utilized when differentiating with respect to this state. By temporarily expressing the fourth state equation as:
-
-\begin{equation}
-f_4=\frac{N}{I(x_1)}
-\end{equation}
-
-The partial derivative becomes:
-
-\begin{equation}
-\frac{\partial f_4}{\partial x_1}
+\end{bmatrix},\hspace{0.5cm}
+\textbf{J}_{U}=
+\frac{\partial\mathbf{f}}{\partial\mathbf{x}}
 =
-\frac{
-I(x_1)\frac{\partial N}{\partial x_1}
--N\frac{\partial I}{\partial x_1}
-}{I(x_1)^2}
+\begin{bmatrix}
+\frac{\partial f_1}{\partial U}\\[6pt]
+\frac{\partial f_2}{\partial U}\\[6pt]
+\frac{\partial f_3}{\partial U}\\[6pt]
+\frac{\partial f_4}{\partial U}
+\end{bmatrix}
 \end{equation}
 
-Where: 
+%As the first and third state equations are already linear, their partial derivatives are constant. Differentiating the second state equation with respect to the four states gives:
 
-\begin{equation}
-\frac{\partial N}{\partial x_1}
-=-2m_bx_2x_4-m_bg\cos(x_3)
-\end{equation}
-\begin{equation}
-\frac{\partial I}{\partial x_1}=2m_bx_1
-\end{equation}
+%\begin{equation} \label{eq:partial of second state}
+%\begin{aligned}
+%\frac{\partial f_2}{\partial x_1}&=x_4^2\\
+%\frac{\partial f_2}{\partial x_2}&=-\frac{B_x}{m_b}
+%-\frac{4\pi^2k_b^2}{m_bP^2R}\\
+%\frac{\partial f_2}{\partial x_3}&=0\\
+%\frac{\partial f_2}{\partial x_4}&=2x_1x_4
+%\end{aligned}
+%\end{equation}
 
-As the angular acceleration is equal to zero at equilibrium, the numerator $N$ is also equal to zero. Evaluating the partial derivative at equilibrium thereby yields:
+%When evaluated at equilibrium, the derivatives with respect to $x_1$ and $x_4$ become zero, as the angular velocity is equal to zero.
 
-\begin{equation}
-\left.\frac{\partial f_4}{\partial x_1}\right|_0
-=-\frac{m_bg}{I_0}
-\end{equation}
+%For the fourth state equation, the generalized mass moment of inertia is dependent on $x_1$. Evaluating the partial derivative at equilibrium thereby yields: %Therefore, the quotient rule is utilized when differentiating with respect to this state. By temporarily expressing the fourth state equation as:
 
-Differentiating the fourth state equation with respect to the remaining states and evaluating at equilibrium yields:
+%\begin{equation}
+%f_4=\frac{N}{I(x_1)}
+%\end{equation}
 
-\begin{equation}
-\begin{aligned}
-\left.\frac{\partial f_4}{\partial x_2}\right|_0
-&=0\\[4pt]
-\left.\frac{\partial f_4}{\partial x_3}\right|_0
-&=\frac{g(m_by_b+m_py_p)}{I_0}\\[4pt]
-\left.\frac{\partial f_4}{\partial x_4}\right|_0
-&=-\frac{B_\theta}{I_0}
-\end{aligned}
-\end{equation}
+%The partial derivative becomes:
+
+%\begin{equation}
+%\frac{\partial f_4}{\partial x_1}
+%=
+%\frac{
+%I(x_1)\frac{\partial N}{\partial x_1}
+%-N\frac{\partial I}{\partial x_1}
+%}{I(x_1)^2}
+%\end{equation}
+
+%Where: 
+
+%\begin{equation}
+%\frac{\partial N}{\partial x_1}
+%=-2m_bx_2x_4-m_bg\cos(x_3)
+%\end{equation}
+%\begin{equation}
+%\frac{\partial I}{\partial x_1}=2m_bx_1
+%\end{equation}
+
+%As the angular acceleration is equal to zero at equilibrium, the numerator $N$ is also equal to zero. Evaluating the partial derivative at equilibrium thereby yields:
+
+%\begin{equation}
+%\left.\frac{\partial f_4}{\partial x_1}\right|_0
+%=-\frac{m_bg}{I_0}
+%\end{equation}
+
+%Differentiating the fourth state equation with respect to the remaining states and evaluating at equilibrium yields:
+
+%\begin{equation}
+%\begin{aligned}
+%\left.\frac{\partial f_4}{\partial x_2}\right|_0
+%&=0\\[4pt]
+%\left.\frac{\partial f_4}{\partial x_3}\right|_0
+%&=\frac{g(m_by_b+m_py_p)}{I_0}\\[4pt]
+%\left.\frac{\partial f_4}{\partial x_4}\right|_0
+%&=-\frac{B_\theta}{I_0}
+%\end{aligned}
+%\end{equation}
 
 By combining the derived partial derivatives, the complete system matrix is established:
 
 \begin{equation}
-A=
+\textbf{A}=
 \begin{bmatrix}
 0&1&0&0\\[6pt]
-0&-\dfrac{B_x}{m_b}-\dfrac{4\pi^2k_b^2}{m_bP^2R}&0&0\\[10pt]
+0&-\dfrac{B_x}{m_b}-\dfrac{4\,\pi^2\,k_b^2}{m_b\,P^2\,R}&0&0\\[10pt]
 0&0&0&1\\[6pt]
--\dfrac{m_bg}{I_0}&0&
-\dfrac{g(m_by_b+m_py_p)}{I_0}&
+-\dfrac{m_b\,g}{I_0}&0&
+\dfrac{g\,(m_b\,y_b+m_p\,y_p)}{I_0}&
 -\dfrac{B_\theta}{I_0}
 \end{bmatrix}
 \end{equation}
 
-\textbf{Determination of the input matrix}
-The input matrix is established by partially differentiating the state equations with respect to the input voltage \(U\) and evaluating the resulting Jacobian at equilibrium:
+%\textbf{Determination of the input matrix}.
 
-\begin{equation}
-B=
-\left.
-\frac{\partial\mathbf{f}}{\partial U}
-\right|_{\mathbf{x}_0,U_0}
-=
-\left.
-\begin{bmatrix}
-\frac{\partial f_1}{\partial U}\\[4pt]
-\frac{\partial f_2}{\partial U}\\[4pt]
-\frac{\partial f_3}{\partial U}\\[4pt]
-\frac{\partial f_4}{\partial U}
-\end{bmatrix}
-\right|_{\mathbf{x}_0,U_0}
-\end{equation}
+%The input matrix is established by partially differentiating the state equations with respect to the input voltage \(U\) and evaluating the resulting Jacobian at equilibrium:
+
+%\begin{equation}
+%\textbf{B}=
+%\left.
+%\frac{\partial\mathbf{f}}{\partial U}
+%\right|_{\mathbf{x}_0,U_0}
+%=
+%\left.
+%\begin{bmatrix}
+%\frac{\partial f_1}{\partial U}\\[4pt]
+%\frac{\partial f_2}{\partial U}\\[4pt]
+%\frac{\partial f_3}{\partial U}\\[4pt]
+%\frac{\partial f_4}{\partial U}
+%\end{bmatrix}
+%\right|_{\mathbf{x}_0,U_0}
+%\end{equation}
 
 As only the translational acceleration is directly dependent on the input voltage, the input matrix is given by:
 
 \begin{equation}
-B=
+\textbf{B}=
 \begin{bmatrix}
 0\\[4pt]
-\dfrac{2\pi k_b}{m_bPR}\\[6pt]
+\dfrac{2\,\pi \,k_b}{m_b\,P\,R}\\[6pt]
 0\\
 0
 \end{bmatrix}
 \end{equation}
 
 \section{State-Space Model}
-Given the linearized equations, a state-space representation of the dynamic system is established. This representation decribes the relationship between the system input and output, through the previously defined state variables. The state-space formulation for a \ac{SISO} system is presented in \cref{eq: General SISO}, with the corresponding vectors and matrices defined in \cref{tab:state_space_constants}.
+Given the linearized equations, a state-space representation of the dynamic system is established. This representation describes the relationship between the system input and output, through the previously defined state variables. The state-space formulation for a \ac{SISO} system is presented in \cref{eq:General SISO}, with the corresponding vectors and matrices defined in \cref{tab:state_space_constants}.
 
 
 \begin{figure}[h]
@@ -624,7 +639,7 @@ Given the linearized equations, a state-space representation of the dynamic syst
     \hfill
     \begin{minipage}{0.28\textwidth}
         \begin{equation}
-            \begin{aligned}\label{eq: General SISO}
+            \begin{aligned}\label{eq:General SISO}
                 \dot{\mathbf{x}} &= \mathbf{A}\mathbf{x}
                 + \mathbf{B}\mathbf{u} \\
                 \mathbf{y} &= \mathbf{C}\mathbf{x}
@@ -634,10 +649,10 @@ Given the linearized equations, a state-space representation of the dynamic syst
     \end{minipage}
 \end{figure}
 
-The system is classified as a \ac{SISO} system, with the motor voltage $u$ as the input and the angular displacement $\theta$ as the output. Both of these quantities are scalars. The state vectors give the current state of the system, and contains all the variables. All vectors of the \ac{SISO} system are defined in \cref{eq: SISO statevectors}
+The system is classified as a \ac{SISO} system, with the motor voltage $u$ as the input and the angular displacement $\theta$ as the output. Both of these quantities are scalars. The state vectors give the current state of the system, and contains all the variables. All vectors of the \ac{SISO} system are defined in \cref{eq:SISO statevectors}, with an additional simplification of the state vector $\mathbf{x}$.
 
-\begin{equation}\label{eq: SISO statevectors}
-    \mathbf{u} = u \qquad \mathbf{y} = \theta \qquad \mathbf{x} =
+\begin{equation}\label{eq:SISO statevectors}
+    \mathbf{u} = u \qquad \qquad \mathbf{y} = \theta \qquad \qquad \mathbf{x} =
     \begin{bmatrix}
         x\\
         \dot{x} \\
@@ -651,7 +666,7 @@ The system is classified as a \ac{SISO} system, with the motor voltage $u$ as th
         \theta \\
         \omega
     \end{bmatrix}
-    \qquad \mathbf{\dot{x}}=
+    \qquad \qquad \mathbf{\dot{x}}=
     \begin{bmatrix}
         \dot{x}\\
         \dot{v}\\
@@ -660,8 +675,8 @@ The system is classified as a \ac{SISO} system, with the motor voltage $u$ as th
     \end{bmatrix}
 \end{equation}
 
-The system matrix $\mathbf{A}$ referenced in \cref{eq: General SISO} is the dervied linearized matrix defined in \cref{sec:Model Linearization}, which contains all the dynamics of the system and describes the change in state over time. See the $\mathbf{A}$ matrix in \cref{eq: siso A-matrix}
-\begin{equation} \label{eq: siso A-matrix}
+The system matrix $\mathbf{A}$ referenced in \cref{eq:General SISO} is the derived linearized matrix defined in \cref{sec:Model Linearization}, which contains all the dynamics of the system and describes the change in state over time. See the $\mathbf{A}$ matrix in \cref{eq:siso A-matrix}
+\begin{equation}\label{eq:siso A-matrix}
     \mathbf{A} = 
     \begin{bmatrix}
         0 & 1 & 0 &0\\
@@ -671,9 +686,9 @@ The system matrix $\mathbf{A}$ referenced in \cref{eq: General SISO} is the derv
     \end{bmatrix}
 \end{equation}
 
-The input matrix $\mathbf{B}$ describes how the input voltage $u$ influences the state dynamics. Given the voltage only affects the translational acceleration of the block, the $\mathbf{B}\text{-matrix}$, only include a single non-zero value in the second row. The remaining state variables are indirectly influenced by the internal dynamics described by the system matrix $\mathbf{A}$. The output matrix $\mathbf{C}$ defines which state variable is the measured system output, which is the angular displacement $\theta$. The matrix $\mathbf{D}$ is the input/output coupling matrix, which describes the direct relationship between the input voltage and the angular displacement. There is no direct relationship between the two. The resulting matrices for the block-pendulum system is defined in \cref{eq:B,C,D-matrices}.
+The input matrix $\mathbf{B}$ describes how the input voltage $u$ influences the state dynamics. Given the voltage only affects the translational acceleration of the block, the $\mathbf{B}\text{-matrix}$, only include a single non-zero value in the second row. The remaining state variables are indirectly influenced by the internal dynamics described by the system matrix $\mathbf{A}$. The output matrix $\mathbf{C}$ defines which state variable is the measured system output, which is the angular displacement $\theta$. The matrix $\mathbf{D}$ is the input/output coupling matrix, which describes the direct relationship between the input voltage and the angular displacement. There is no direct relationship between the two. The resulting matrices for the block-pendulum system is defined in \cref{eq:B_C_D-matrices}.
 
-\begin{equation}\label{eq:B,C,D-matrices}
+\begin{equation}\label{eq:B_C_D-matrices}
     \mathbf{B} = 
     \begin{bmatrix}
         0\\
@@ -681,12 +696,12 @@ The input matrix $\mathbf{B}$ describes how the input voltage $u$ influences the
         0\\
         0
     \end{bmatrix}
-    \qquad
+    \qquad \qquad
     \mathbf{C} =
     \begin{bmatrix}
         0 & 0 & 1 & 0
     \end{bmatrix}
-    \qquad
+    \qquad \qquad
     \mathbf{D} =
     \begin{bmatrix}
         0

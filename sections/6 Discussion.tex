@@ -1,0 +1,24 @@
+\chapter{Discussion}
+
+\section{Evaluation of controller}
+In this section the controller will be evaluated on it's performance, based on the chosen requirements of this project.
+
+\subsection{Requirements}
+The performance of the controllers will be weighed against each other and the requirements specifications to get an overview of how well they fulfill the specifications. This will be used to determine which controller is the most optimal for this setup.
+\begin{tabular}{lcccr}
+            \rowcolor{aaublue}
+            \w{Requirement} & \w{Specification} & \w{\todo{Add controller type}} & \w{\todo{Add controller type}} \\
+            \hline
+            Stability & Is stable & \qty{0}{\second} & \qty{0}{\second} \\
+            Rise Time & \qty{4}{\second} & \qty{0}{\second} & \qty{0}{\second} \\
+            Settling Time & \qty{8}{\second}  & \qty{0}{\second}  & \qty{0}{\second}  \\
+            Overshoot & \pm{1} & \qty{0}{\second}  & \qty{0}{\second}  \\
+            Steady-State Error & \pm{1} & \qty{0}{\second} & \qty{0}{\second} 
+        \end{tabular}
+
+\section{Sources of error}
+It's important to take the various sources of error, both mathematical and physical, into account. Since mathematics can determine how a dynamic system should behave under ideal conditions, a physical constructed setup might differ from the ideal conditions required for precise prediction using mathematical models. These can be factors like the stand not being completely rigid which can cause translating motion either back and fourth or sideways. Although a reinforcement beam has been added to avoid sideways translation, complete rigidity can't be ensured. 
+If the stand isn't properly fixed onto the surface it's standing on, a translational sliding movement could also be induced by the pendulum swinging, which in turn could cause instability in the pendulum.
+
+\subsection{physical setup}
+

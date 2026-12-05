@@ -1,21 +1,22 @@
-\newpage
-\section{Experiment results}
-The table summarizes the coefficient values obtained from the experiments. $B_x$ is the transient estimate from the rail test (Section~\ref{sec:transdamp}); the four angular identification values are from the Combined fit described in Section~\ref{sec:freeoscillation}.
+\section{Experiment Results}
+The fit used 25 releases from 10 fixed block positions. Following the script
+settings, the first second of each recording was excluded from the fit. The
+pooled fit-window angle RMSE was \(\qty{0.768}{\degree}\), and the fitted
+zero-position equilibrium in sensor coordinates was
+\(-\qty{8.23}{\degree}\).
 
-\begin{table}[h]
-    \centering
-    \small
-    \rowcolors{2}{gray!15}{white}
-    \begin{tabular}{l|r}
-        \rowcolor{aaublue}
-        \w{Parameter} & \w{Result} \\
-        \hline
-        $B_x$ (N s/m) & 267.78 \\
-        $B_\theta$ (N m s/rad) & 0.8950 \\
-        $m_p x_p$ (kg m) & -0.3680 \\
-        $m_p y_p+m_b y_b$ (kg m) & -1.8857 \\
-        $J_{bo}+J_p+m_b y_b^2$ (kg m$^2$) & 0.5734 \\
-    \end{tabular}
-    \caption{Translational damping and the four parameter estimates.}
-    \label{tab:coefficientSummary}
-\end{table}
+Using the state order in \cref{eq:state vector}, the fitted state matrix was
+\begin{equation}
+    \mathbf{A}_{\mathrm{fit}} =
+    \begin{bmatrix}
+        0 & 1 & 0 & 0 \\
+        0 & -48.3450 & 0 & 0 \\
+        0 & 0 & 0 & 1 \\
+        95.0765 & 0 & -32.1611 & -1.3349
+    \end{bmatrix}.
+\end{equation}
+The script used \(B_x=\qty{267.78}{\newton\second\per\metre}\) to calculate
+\(A_{22}\). Its derived parameters were
+\(I_0=\qty{0.572}{\kilogram\metre\squared}\),
+\(B_\theta=\qty{0.763}{\newton\metre\second\per\radian}\), and
+\(m_b y_b + m_p y_p = -\qty{1.874}{\kilogram\metre}\).

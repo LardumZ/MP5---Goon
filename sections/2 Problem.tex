@@ -67,53 +67,53 @@ In order to establish a consistent understanding of the terminology used through
 
 \subsection{Mechanical Components}
 The mechanical components are illustrated in \cref{fig:placement_of_components}. Each mechanical component is assigned a number (1-4), which corresponds to the identifiers shown in the figure.
-\paragraph{Block}\label{Block}
+\paragraph{Block}\label{par:Block}
 
 The block is the primary translating mass of the system. Its position along the translational axis can be adjusted by the DC motor, allowing the position of the mass relative to the pendulum pivot to be controlled.
 
-\paragraph{Pendulum}\label{Pendulum}
+\paragraph{Pendulum}\label{par:Pendulum}
 
 The pendulum is the rotating component of the system. It is mounted on the machine and is free to rotate about its pivot. Its angular position relative to the vertical reference is one of the primary variables of the system.
 
-\paragraph{Stand}\label{Stand}
+\paragraph{Stand}\label{par:Stand}
 
 The stand provides the supporting structure for the machine. It holds the mechanical assembly in place and provides a stable foundation for the movement of the block and pendulum.
 
-\paragraph{Sled}\label{Sled}
+\paragraph{Sled}\label{par:Sled}
 The sled is supported by the rails, with linear bearings reducing friction. It interfaces with the lead screw to provide translational movement. The block is mounted to the sled.
 
 \subsection{Electrical Components}
 The electrical components are illustrated in \cref{fig:placement_of_components}. Each electrical component is assigned a letter (A–E), which corresponds to the identifiers shown in the figure.
 
-\paragraph{The limit switches}\label{Limit switches}
+\paragraph{The limit switches}\label{par:Limit switches}
 are used to ensure that the block does not travel beyond its designated length. The switches used are two microswitches of the push-switch type. 
 These switches are among the most simple electronic switches, with 3 connections, normally open, normally closed and common. The normally open switch is connected to the common which results in current flowing through it as long as the button is in a neutral state. Meanwhile the normally closed terminal isn't connected to the common terminal, until the button is pressed so current only flows through when the button is in it's activated position.\cite{Elecrow_2023b}
 
 For this setup, the common terminal is connected to 5V power and the normally closed is connected to the analog input of the \ac{DAQ} so when the carriage reaches the end of it's designated length, a current will flow through the switch and into the analog input giving a 1 signal, which in the code shuts off the motor, so it doesn't cause irreversible damage.\cite{Elecrow_2023b}
 
-\paragraph{The potentiometer}\label{Potentiometer} Is used to measure the angle of the pendulum in reference to the stand. There are various types of potentiometers but the one utilized on the rig is a rotary potentiometer. This type of potentiometer consists of a housing which contains the wiper as well as the resistive strip. It has three connection pins on the back of the housing. Left one is for \qty{5}{\volt} power, middle pin is for the wiper output and the right pin is ground.\cite{Marriott_2025}
+\paragraph{The potentiometer}\label{par:Potentiometer} Is used to measure the angle of the pendulum in reference to the stand. There are various types of potentiometers but the one utilized on the rig is a rotary potentiometer. This type of potentiometer consists of a housing which contains the wiper as well as the resistive strip. It has three connection pins on the back of the housing. Left one is for \qty{5}{\volt} power, middle pin is for the wiper output and the right pin is ground.\cite{Marriott_2025}
 
 The potentiometer works by sending a current through the resistive strip, usually made of carbon or metal film. The further the current has to flow through the strip, the more resistance it meets. This means that as the wiper moves further to the opposite side of the power input, the voltage will drop. This varying voltage can be used by measuring the output voltage of the wiper and calculating the angle from the voltage output at the current position.\cite{Marriott_2025}
 
-\paragraph{The DC motor and gearbox}\label{DC motor and gearbox}
-are crucial parts of the rig, and are responsible for rotating the axle that makes the block move. The motor used on this setup is a brushed DC motor with a maximum torque and rotational speed of 0.18 Nm and 3000 RPM respectively, at \qty{24}{\volt} and 4 A.
+\paragraph{The DC motor and gearbox}\label{par:DC motor and gearbox}
+are crucial parts of the rig, and are responsible for rotating the axle that makes the block move. The motor used on this setup is a brushed DC motor with a maximum torque and rotational speed of 0.18 Nm and 3000 RPM respectively, at \qty{24}{\volt} and 4 A. In this setup the motor will be operated at it's maximum voltage of \qty{24}{\volt} and a slightly lower current of \qty{3}{A}.\cite{Transtecno_2026}
 Being a brushed motor means that it has carbon brushes that signal a commutator when the poles have to change to keep the motor running. These carbon brushes are physically touching the rotating electromagnet causing them to wear out after extended time of use. For this setup, the wear of the brushes aren't significant since the motor is only run in small bursts which means better longevity due to less heat from the friction of the brushes.\cite{AdvancedMotionControls_2026}\cite{Transtecno_2026}
 
-\paragraph{The rotary encoder}\label{Rotary encoder}
+\paragraph{The rotary encoder}\label{par:Rotary encoder}
 is attached to the back of the DC motor's shaft and it's main function is to measure the rotational speed as well as direction of rotation. 
 The encoder used is an absolute magnetic rotary encoder. It consist of a housing, PCB and permanent magnet that is attached directly to the DC motor's shaft. It determines the angular position of a shaft by measuring the direction of the magnetic field. A sensor that is placed directly onto the PCB contains magnetic sensing elements which are typically Hall elements. As the magnet rotates the Hall elements will produce two signals that are proportional to the sine and cosine of the rotation angle. These two signals are \ang{90} out of phase. The rotational angle is then computed on the PCB and the output into the Arduino serial terminal\cite{broadcom2026aeat}
 
-\paragraph{The inductive sensor}\label{Inductive sensor}
+\paragraph{The inductive sensor}\label{par:Inductive sensor}
 is mounted on the stand at the neutral point of the pendulum. It's function is to give a signal when the pendulum is at \(0^\circ\) compared to the stand. 
 The inductive sensor consists of a housing, LC oscillator, capacitor as well as a power source coming out of the back of the housing. The LC oscillator contains a inductive copper coil. The purpose of the oscillator is to generate an oscillating magnetic field at a constant frequency.\cite{KEYENCE_2025}
 As a metal target approaches the sensor, the induction current flow increases which causes the load on the oscillator to increase. When the target is in front of the target the oscillation will stop giving a 0 signal. This signal is then sent through to the \ac{DAQ} which is programmed to give a visual marker in the LabView program.\cite{KEYENCE_2025}\cite{Gtric_2025}
 
-\subsection{Components within the electrical box}
-\textbf{DAQ}\label{DAQ}
-The \ac{DAQ}'s function is to convert the raw currents from the electrical components on the machine. Into data that a computer can understand. The \ac{DAQ} also receives data from the computer that specifies what the DC motor should do. 
+\subsection{Components within the control box}
+Other than the components shown in \cref{fig:placement_of_components}, there is also a control box containing the devices needed to interface between the system and the computer.
+\paragraph{The DAQ's}\label{par:DAQ} function is to convert the raw currents from the electrical components on the machine. Into data that a computer can understand. The \ac{DAQ} also receives data from the computer that specifies what the DC motor should do. 
 
-\textbf{Motor controller}\label{Motor controller}
-The motor controller's function is to convert signals from the \ac{DAQ} into a regulated current and voltage in order to drive the DC motor. 
+\paragraph{Motor controller}\label{par:Motor controller}
+The motor controller's function is to convert signals from the \ac{DAQ} into a regulated current and voltage in order to precisely control the rotation of the motor.
 
 \section{Changes in the setup}
 In an effort to solve the various issues identified a few changes where made to the components and setup of the system.
@@ -146,7 +146,35 @@ A slip between the potentiometer and the pendulum was also discovered. This was 
 \section{Definition of the problem}
 
 \subsection{System requirements}\label{sec:requirements}
-In order to access whether an experimental system can be deemed a success, a number of requirements have to be set up. These requirements should be representative of the needs that an actual product should meet. 
+In order to access whether an experimental system can be deemed a success, a number of requirements have to be set up. These requirements should be representative of the needs that an finished product should meet. Table \ref{tab:control_requirements} provides an overview of the requirements, followed by an explanation.
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \rowcolors{2}{white}{gray!10}
+
+    \begin{tabular}{c c}
+        \rowcolor{aaublue}
+        \textbf{\w{Characteristic}} & 
+        \multicolumn{1}{c}{\textbf{\w{Requirement}}} \\
+
+         Stability & Stable\\
+
+         Overshoot & $\pm1^{\degree}$\\
+
+         Rise time & \qty{4}{s}\\
+
+         Settling time & \qty{10}{s}\\
+
+         Steady state error & $\pm 1^{\degree}$\\
+         
+         Maximum motor voltage & \qty{24}{V}
+         \\
+
+    \end{tabular}
+    \caption{Control system characteristics and requirements.}
+    \label{tab:control_requirements}
+\end{table}
+
 
 \textbf{Stability}\newline
 The system must have a stable response to ensure predictability.
@@ -155,13 +183,13 @@ The system must have a stable response to ensure predictability.
 Needs to be avoided due the possibility of the \ac{AUV} carrying a camera that needs to be able to settle at the reference point and not being disturbed by oscillations. If oscillations are avoided, unnecessary mechanical stresses will also be minimised. Therefore the system needs to be critically dampened. Therefore, it was determined that the requirement will have a numerical value ±1° overshoot. 
 
 \textbf{Rise time}\newline 
-Through an experiment, it was found that the block can move one limit switch the the other in 3 seconds when using the DC motor. A safety margin of 33\% has been added in order to account for for the pendulum not moving as fast as the block. The requirement is therefore 4 seconds. 
+Through an observation, it was found that the block can move from one limit switch to the other in 3 seconds when using the DC motor. A safety margin of 33\% has been added in order to account for for the pendulum not moving as fast as the block. The requirement is therefore 4 seconds. 
 
 \textbf{Settling time}\newline
-The settling time has been set to a maximum of twice the the rise time. The requirement is therefore 8 seconds. 
+The settling time has been set to a maximum of twice the the rise time. The requirement is therefore 10 seconds. 
 
 \textbf{Steady-State Error}\newline
-The steady-state error has been has been set to ±1°.
+The steady-state error has been has been set to ±\ang{1}.
 
 \textbf{Maximum motor voltage}\newline
 The DC motor's stated maximum voltage has been set to 24 V in accordance with the manufacture's specifications.

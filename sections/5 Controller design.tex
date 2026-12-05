@@ -1,43 +1,43 @@
-\chapter{Controller design}\label{chap: controller design} \cite{franklin2020feedback}
+\chapter{Controller design}\label{ch:controller design} \cite{franklin2020feedback}
 Based on the mathematical model derived in the previous chapter, this chapter focuses on the design of controllers for the pendulum system. The objective is to regulate the angular position by controlling the movable mass while ensuring stability and satisfying the specified performance requirements.
 
 Different control strategies are designed and evaluated in terms of rise time, settling time, overshoot and steady-state error, while considering the physical limitations of the system.
 
-With the the constants determined, the state space model is shown in \cref{eq:state_space}.
+With the constants determined, the state-space model is shown in \cref{eq:state_space}.
 
 \begin{equation}
-    \label{eq:state_space}
-    \mathbf{A} = 
+\begin{array}{ll}
+    \mathbf{A} =
     \begin{bmatrix}
-        0       & 1.0000   & 0        & 0       \\
-        0       & -48.3450 & 0        & 0       \\
-        0       & 0        & 0        & 1.0000  \\
+        0       & 1.0000   & 0        & 0 \\
+        0       & -48.3450 & 0        & 0 \\
+        0       & 0        & 0        & 1.0000 \\
         94.7193 & 0        & -32.3584 & -1.2639
     \end{bmatrix}
-    \qquad
-    \mathbf{B} = 
+    &
+    \mathbf{B} =
     \begin{bmatrix}
         0 \\
-        0.0431\\
-        0\\
-        0\\
+        0.0431 \\
+        0 \\
+        0
     \end{bmatrix}
-    \qquad
-    \mathbf{C} = 
+    \\[3em]
+    \mathbf{C} =
     \begin{bmatrix}
-        0\\
-        0\\
-        1\\
-        0\\
+        0 & 0 & 1 & 0
     \end{bmatrix}
+    &
+    \mathbf{D} = 0
+\end{array}
+\label{eq:state_space}
 \end{equation}
-
 
 The associated state vector can be seen in \cref{eq:state_vector}.
 
 \begin{equation}
     \label{eq:state_vector}
-    x =
+    \mathbf{x} =
     \begin{bmatrix}
         x\\
         v \\
@@ -46,11 +46,13 @@ The associated state vector can be seen in \cref{eq:state_vector}.
     \end{bmatrix}
 \end{equation}
 
-Where the open loop eigenvalues are shown in equation \cref{eq:ol_eigenvalues}
+The eigenvalues of the system matrix $\mathbf{A}$
+are given in \cref{eq:ol_eigenvalues}.
 
 \begin{equation}
     \label{eq:ol_eigenvalues}
-    eig(a) = 0, 
+    \operatorname{eig}(\mathbf A)=
+    \{0,-48.3450,-0.63195\pm5.6532j\}
 \end{equation}
 
 
@@ -60,27 +62,27 @@ In this section a \ac{PID} Controller is designed based on the requirements spec
 
 The \ac{PID} controller consists of three terms: a proportional, an integral and a derivative term. These terms determine the control input based on the error between the measured angle and the reference angle.
 
-The \ac{PID} control equation in the Laplace domain is given by \cref{eq:PID_general}, where $U(s)$ is the control input to the plant, $E(s)$ is the error, and $C_{PID}(s)$ is the transfer function of the controller.
+The proportional term generates a control action proportional to the instantaneous error. The integral term compensates for accumulated error over time and can eliminate steady-state error. The derivative term responds to the rate of change of the error, which can improve damping and reduce overshoot.
+
+The \ac{PID} control law in the Laplace domain is given by \cref{eq:PID_general}, where $U(s)$ is the control input to the plant, $E(s)$ is the error, and $C_{\mathrm{PID}}(s)$ is the transfer function of the controller.
 
 \begin{equation}
     \label{eq:PID_general}
-    U(s) = C_{PID} \hspace{1pt} E(s)
+    U(s) = C_{\mathrm{PID}}(s) \hspace{1pt} E(s)
 \end{equation}
 
-The transfer function of the controller is expressed as seen in \cref{eq:C_PID} where $k_P$ is the proportional gain, $k_I$ is the integral gain, and $k_D$ is the derivative gain.
+The transfer function is expressed in \cref{eq:C_PID} where $k_P$ is the proportional gain, $k_I$ is the integral gain, and $k_D$ is the derivative gain.
 
 \begin{equation}
     \label{eq:C_PID}
-    C_{PID}= k_P + \frac{k_I}{s} + k_D \hspace{1pt} s
+    C_{\mathrm{PID}}(s)= k_P + \frac{k_I}{s} + k_D \hspace{1pt} s
 \end{equation}
-
-The proportional term generates a control action proportional to the instantaneous error. The integral term compensates for accumulated error over time and can eliminate steady-state error. The derivative term responds to the rate of change of the error, which can improve damping and reduce overshoot.
 
 The error is defined in \cref{eq:error}, where $\theta(s)$ is the measured pendulum angle and $R(s)$ is the reference angle.
 
 \begin{equation}
     \label{eq:error}
-    E(s) = \theta(s) - R(s)
+    E(s) = R(s) - \theta(s)
 \end{equation}
 
 A block diagram of the continuous-time \ac{PID} controller in the Laplace domain is presented in \cref{fig:continuous_pid}.
@@ -89,63 +91,195 @@ A block diagram of the continuous-time \ac{PID} controller in the Laplace domain
 
 
 \subsection{Analysis of the open-loop system}
-To determine how the pendulum responds to the control input, the system is first considered with the feedback loop open. Let $G(s)$ denote the transfer function from the commanded actuator voltage $U(s)$ to the pendulum angle $\theta(s)$, as defined in \cref{eq:PID_plant}.
+To determine how the pendulum responds to the control input, the system is first considered with the feedback loop open. Let $G(s)$ denote the transfer function from the actuator voltage $U(s)$ to the pendulum angle $\theta(s)$, as defined in \cref{eq:PID_plant}.
 
 \begin{equation}\label{eq:PID_plant}
-    G(s) = \frac{\theta(s)}{U(s)} = \mathbf{C} \, (s\,\mathbf{I} -\mathbf{A})^{-1} \, \mathbf{B} + \mathbf{D}
+    G(s) = \frac{\theta(s)}{U(s)}
+    = \mathbf{C}(s\mathbf{I}-\mathbf{A})^{-1}
+    \mathbf{B}+\mathbf{D}
 \end{equation}
 
-The poles of $G(s)$ describe the natural response of the pendulum. Their locations indicate whether a disturbance decays over time and whether the response contains an oscillatory mode.
+Substituting the state-space matrices from \cref{eq:state_space} into \cref{eq:PID_plant} yields the open-loop plant transfer function shown in \cref{eq:ol_trans}.
 
-For unity negative feedback, the closed-loop transfer function from the reference angle to the pendulum angle is given in \cref{eq:PID_closed_loop}.
-
-\begin{equation}\label{eq:PID_closed_loop}
-    \frac{\theta(s)}{R(s)}
-    = \frac{L(s)}{1+L(s)}
+\begin{equation}\label{eq:ol_trans}
+    \begin{aligned}
+        G(s)
+        &=\frac{4.0824}
+        {s(s+48.345)(s^2+1.2639s+32.3584)}
+    \end{aligned}
 \end{equation}
+
+The poles of $G(s)$ correspond to the eigenvalues determined 
+in \cref{eq:ol_eigenvalues}. The pole at the origin represents 
+the integrating translational dynamics, while the pole at 
+$s=-48.345$ represents the fast translational mode.
+
+The denominator in \cref{eq:ol_trans} contains the standard second-order characteristic polynomial, expressed in \cref{eq:std_2nd_ord}, which is then used to calculate the open-loop natural frequency and damping ratio in \cref{eq:ol_freq_damp}.
+
+\begin{equation}\label{eq:std_2nd_ord}
+    s^2+2\zeta\omega_n s+\omega_n^2
+    =s^2+1.2639s+32.3584
+\end{equation}
+
+\begin{equation}\label{eq:ol_freq_damp}
+    \omega_n=\sqrt{32.3584}=5.6884\,\mathrm{rad/s},
+    \qquad
+    \zeta=\frac{1.2639}{2\omega_n}=0.1111
+\end{equation}
+
+The low damping ratio indicates that the rotational dynamics of the pendulum are significantly underdamped. Furthermore, the pole at the origin means that the open-loop system is not asymptotically stable. The controller must therefore ensure stability while improving the transient response of the system.
+
+\subsection{Desired closed-loop dynamics}\cite{Haidekker2020}
+To determine suitable controller gains, the desired closed-loop dynamics are first established based on the performance requirements specified in \cref{sec:requirements}.
+
+The desired response is approximated by a standard second-order system, as given in \cref{eq:desired_second_order}, where $\zeta$ is the damping ratio and $\omega_n$ is the natural frequency of the desired closed-loop system.
+
+\begin{equation}\label{eq:desired_second_order}
+    T_{\mathrm{des}}(s)=
+    \frac{\omega_n^2}
+    {s^2+2\zeta\omega_n s+\omega_n^2}
+\end{equation}
+
+As a critically damped response is desired, the damping ratio is set to $\zeta=1$. The desired closed-loop transfer function can be seen in \cref{eq:PID_critical_damping}.
+
+\begin{equation}\label{eq:PID_critical_damping}
+    T_{\mathrm{des}}(s)=
+    \frac{\omega_n^2}{(s+\omega_n)^2}
+\end{equation}
+
+For a critically damped second-order system, the rise time, defined from $10\%$ to $90\%$ of the final value, and the settling time, defined using a $2\%$ tolerance band, are given in \cref{eq:PID_desired_times}.
+
+\begin{equation}\label{eq:PID_desired_times}
+    t_r \approx \frac{3.358}{\omega_n}
+    \qquad
+    t_s \approx \frac{5.834}{\omega_n}
+\end{equation}
+
+Using the requirements for the rise time and settling time, the minimum desired natural frequency are determined in \cref{eq:PID_frequency_rise,eq:PID_frequency_settling}.
+
+\begin{equation}\label{eq:PID_frequency_rise}
+    \omega_n \geq \frac{3.358}{4}
+    =0.8395\,\mathrm{rad/s}
+\end{equation}
+\begin{equation}\label{eq:PID_frequency_settling}
+    \omega_n \geq \frac{5.834}{8}
+    =0.7293\,\mathrm{rad/s}
+\end{equation}
+
+A natural frequency of $\omega_n=1\,\mathrm{rad/s}$ is 
+initially selected, corresponding to the desired poles 
+$p_{1,2}=-1\,\mathrm{s^{-1}}$.
+
+As the closed-loop system is of fifth order, the second-order 
+response serves as a design objective rather than an exact 
+representation of the system dynamics.
 
 
 \subsection{Tuning the controller}
-The gains $k_P$, $k_I$ and $k_D$ are selected based on the requirements in \cref{sec:requirements}. For a step in the reference angle, the response is evaluated using the settling time, overshoot and steady-state error. The steady-state error is defined in \cref{eq:PID_steady_state_error} and must remain within $\pm 1\degree$.
+The gains $k_P$, $k_I$ and $k_D$ are selected with the objective of obtaining closed-loop dynamics that satisfy the requirements established in the previous subsection.
 
-\begin{equation}\label{eq:PID_steady_state_error}
-    e_{\mathrm{ss}}
-    = \lim_{t \to \infty} \bigl(r(t)-\theta(t)\bigr)
+The loop transfer function is given in \cref{eq:loop_trans}.
+
+\begin{equation}\label{eq:loop_trans}
+    L(s)=C_{\mathrm{PID}}(s)\, G(s)
 \end{equation}
 
-The control voltage is evaluated together with the angle response. If the requested voltage exceeds the actuator limit, the applied voltage is limited by the actuator and the response can differ from that predicted by the linear closed-loop model.
+Substituting \cref{eq:loop_trans} into \cref{eq:cl_trans} yields the closed-loop transfer function.
 
+\begin{equation}\label{eq:cl_trans}
+    T(s)=\frac{\theta(s)}{R(s)}
+    =\frac{L(s)}{1+L(s)}
+\end{equation}
+
+Substituting the plant and controller transfer functions 
+yields the closed-loop characteristic polynomial given in \cref{eq:PID_cl_polynomial}.
+
+\begin{equation}\label{eq:PID_cl_polynomial}
+    \begin{aligned}
+        D_{\mathrm{cl}}(s)={}&
+        s^5+49.6089s^4+93.4616s^3\\
+        &+(1564.3668+4.0824k_D)s^2\\
+        &+4.0824k_Ps+4.0824k_I
+    \end{aligned}
+\end{equation}
+
+From \cref{eq:PID_cl_polynomial}, it can be seen that the three controller gains influence only the coefficients of $s^2$, $s$ and the constant term. Consequently, the five closed-loop poles cannot be placed independently. The tuning of the controller must therefore be based on obtaining a combination of gains that approximates the desired closed-loop response.
+
+To investigate how the controller influences the location of the closed-loop poles, the root-locus method is utilized.
+
+The PID controller is expressed in factored form, as shown in \cref{eq:PID_factored}.
+
+\begin{equation}\label{eq:PID_factored}
+    C_{\mathrm{PID}}(s)=
+    K\frac{(s+z_1)(s+z_2)}{s}
+\end{equation}
+
+The controller introduces an additional pole at the origin and two zeros at $s=-z_1$ and $s=-z_2$. The locations of the zeros influence the shape of the root locus, while the scalar gain K determines the locations of the closed-loop poles along the root locus for a given combination of controller zeros.
+
+Comparing coefficients with \cref{eq:C_PID} yields the controller gains in \cref{eq:PID_gains}.
+
+\begin{equation}\label{eq:PID_gains}
+    k_P=K(z_1+z_2), \qquad
+    k_I=Kz_1z_2, \qquad
+    k_D=K
+\end{equation}
+
+The controller zeros are varied to shape the root locus, while $K$ determines the closed-loop pole locations along its branches. Stable gain combinations are evaluated against the performance and motor voltage requirements specified in \cref{sec:requirements}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/5 controller design/Root_Locus.png}
+    \caption{Root locus plot with s-plane grid based on 1\% overshoot}
+    \label{fig:Root_locus_pid}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/5 controller design/Root_Locus_Settling_time.png}
+    \caption{Caption}
+    \label{fig:Root_locus_pid_settling}
+\end{figure}
 
 \subsection{Discrete PID Controller}
-To implement the \ac{PID} controller digitally on the experimental setup, the continuous-time controller is discretized using a sampling period $T_s$.
+To implement the \ac{PID} controller digitally, the continuous-time controller is discretized with a sampling period $T_s$. The period is chosen to capture the relevant system dynamics while allowing measurements and control calculations to finish within each interval.
+
+A longer sampling period can increase deviations from the continuous-time response. A shorter period increases the computational load and can make the discrete derivative term more sensitive to measurement noise.
 
 A block diagram of the discrete-time \ac{PID} control system is presented in \cref{fig:discrete_PID}. The controller operates in the discrete-time domain, while the actuator and plant operate in the continuous-time domain.
 
-At sampling instant $n$, the measured pendulum angle $\theta(n)$ is compared with the reference angle $r(n)$. The sampled error is given by
+At sampling instant $n$, the measured pendulum angle $\theta[n]$ is compared with the reference angle $r[n]$. The sampled error is given in \cref{eq:PID_discrete_error}
 
 \begin{equation}\label{eq:PID_discrete_error}
-    e(n) = r(n) - \theta(n).
+    e[n] = r[n] - \theta[n].
 \end{equation}
 
-Using backward Euler integration, the integral contribution is updated by adding $k_I T_s e(n)$ to its value from the previous sample. The derivative is approximated from the change in error over one sampling period. The resulting control law is given in \cref{eq:PID_discrete_control}.
+Using backward Euler integration, the integral contribution is updated by adding $k_I T_s e[n]$ to its value from the previous sample. The derivative is approximated from the change in error over one sampling period. The resulting control law is given in \cref{eq:PID_discrete_control}.
 
 \begin{equation}\label{eq:PID_discrete_control}
     \begin{aligned}
-        u_P(n) &= k_P e(n), \\
-        u_I(n) &= u_I(n-1) + k_I T_s e(n), \\
-        u_D(n) &= k_D \frac{e(n)-e(n-1)}{T_s}, \\
-        u(n)   &= u_P(n) + u_I(n) + u_D(n).
+        u_P[n] &= k_P e[n], \\
+        u_I[n] &= u_I(n-1) + k_I T_s e[n], \\
+        u_D[n] &= k_D \frac{e[n]-e(n-1)}{T_s}, \\
+        u_{\mathrm{cmd}}[n] &=u_P[n]+u_I[n]+u_D[n]
     \end{aligned}
+\end{equation}
+
+The requested control voltage is limited according to the maximum allowable motor voltage, resulting in the applied control voltage given in
+\cref{eq:PID_discrete_saturation}.
+
+\begin{equation}\label{eq:PID_discrete_saturation}
+    u[n]=\min\left(24,
+    \max\left(-24,u_{\mathrm{cmd}}[n]\right)\right)
 \end{equation}
 
 The discrete control signal is converted into a continuous-time signal using a \ac{ZOH}, which maintains the control signal at a constant value between consecutive sampling instants. This relationship is expressed in \cref{eq:ZOH}.
 
 \begin{equation}
     \label{eq:ZOH}
-    u(t) = u(nT_s), \qquad nT_s \leq t < (n+1)T_s
+    u(t) = u(nT_s), \qquad nT_s \leq t < [n+1]T_s
 \end{equation}
 
-where $T_s$ is the sampling period and $n$ is the sampling index. The continuous output of the plant is subsequently sampled at intervals of $T_s$ and fed back to the discrete-time controller.
+The continuous output of the plant is subsequently sampled at intervals of $T_s$ and fed back to the discrete-time controller.
 
 \input{Figures/5 controller design/Discrete_PID}
 
@@ -160,7 +294,7 @@ In \cref{fig:continuous_FSF} the block diagram of a \ac{FSF} controller in the c
 
 \input{Figures/5 controller design/FSF_Con}
 
-Where the state-space form of the system is defined as in \cref{eq:FSF_state-space}
+The state-space form of the system is defined as in \cref{eq:FSF_state-space}
 
 \begin{equation}\label{eq:FSF_state-space}
   \begin{aligned}
@@ -175,7 +309,7 @@ With the systems control law being defined in \cref{eq:control_law}
     u = -\mathbf{K}\mathbf{x} - K_i x_i
 \end{equation}
 
-Where K is the gain vector for the original states of the system, where $K_i$ is the gain of the integral state $x_i$ from the added integral term.
+K is the gain vector for the original states of the system, $K_i$ is the gain of the integral state $x_i$ from the added integral term.
 
 Inserting \cref{eq:control_law} into \cref{eq:FSF_state-space} gives \cref{eq:FSF_Control_law}
 
@@ -189,6 +323,8 @@ With $\dot{x}_i$ defined as \cref{eq:dotx_i} where r is the reference input and 
 \begin{equation}\label{eq:dotx_i}
     \dot{x}_i = \theta - r
 \end{equation}
+
+At steady state, the derivative of the integral state is zero. Provided that the closed-loop system is stable and the reference is attainable, this implies that $\theta=r$, thereby eliminating the steady-state error.
 
 If \cref{eq:dotx_i} is inserted into \cref{eq:FSF_Control_law}, the system can be written as \cref{eq:augmented_state-space}, which is the augmented state-space model.
 
@@ -212,7 +348,11 @@ If \cref{eq:dotx_i} is inserted into \cref{eq:FSF_Control_law}, the system can b
     \begin{bmatrix}
         \mathbf{B} \\
         0
-    \end{bmatrix} 
+    \end{bmatrix} \, 
+    \begin{bmatrix}
+        \mathbf{x} \\
+        x_i
+    \end{bmatrix}
     +
     \begin{bmatrix}
         0 \\
@@ -253,7 +393,7 @@ Inserting \cref{eq:augmented_matrices} into \cref{eq:augmented_state-space} give
     \dot{x}_a = (A_a - B_a \hspace{1pt} K_a) x_a +     
     \begin{bmatrix}
         0 \\
-        1
+        -1
     \end{bmatrix} r
 \end{equation}
 
@@ -269,95 +409,266 @@ By calculating the eigenvalues of $A_{cl,a}$ as seen in \cref{eq:FSF_eigenvalue}
     det(s\mathbf{I} - \mathbf{A_{cl,a}})=0
 \end{equation}
 
-Where the gain K can be calculated using Ackermann's formula as seen in \cref{eq:ackermann}, where $\mathcal{C}$ is the controllability matrix, which is defined as in \cref{eq:acker_c}, which is required to be invertible, and have full rank. $\alpha_c(A_a)$ is the characteristic polynomial which can be seen in \cref{eq:acker_char_pol}.
+The gain K can be calculated using Ackermann's formula as seen in \cref{eq:ackermann}, where $\mathcal{C}$ is the controllability matrix, which is defined as in \cref{eq:acker_c}, which is required to be invertible, and have full rank. $\alpha_c(A_a)$ is the characteristic polynomial which can be seen in \cref{eq:acker_char_pol}.
 
 \begin{equation}\label{eq:ackermann}
-    K = [0\ ...\ 0 \ 1] \hspace{1pt} \mathcal{C}^{-1} \hspace{1pt} \alpha_c(A_a) 
+    \mathbf{K}_a =
+    \begin{bmatrix}0&0&0&0&1\end{bmatrix}
+    \mathcal{C}_a^{-1}\alpha_c(\mathbf{A}_a)
 \end{equation}
 
 \begin{equation}\label{eq:acker_c}
-    \mathcal{C} = [B\  AB\ A^2B\ ...\ A^{n-1}B]
+    \mathcal{C}_a =
+    \begin{bmatrix}
+        \mathbf{B}_a &
+        \mathbf{A}_a\mathbf{B}_a &
+        \mathbf{A}_a^2\mathbf{B}_a &
+        \mathbf{A}_a^3\mathbf{B}_a &
+        \mathbf{A}_a^4\mathbf{B}_a
+    \end{bmatrix}
 \end{equation}
 
 \begin{equation}\label{eq:acker_char_pol}
-    \alpha_c (A_a) = A^n_a + \alpha_1 \hspace{1pt} A^{n-1}_a \ ... \ \alpha_1 \hspace{1pt} A_a + \alpha_0 \hspace{1pt} \mathbf{I}
+    \alpha_c(\mathbf{A}_a) =
+    \mathbf{A}_a^5 +
+    \alpha_4\mathbf{A}_a^4 +
+    \alpha_3\mathbf{A}_a^3 +
+    \alpha_2\mathbf{A}_a^2 +
+    \alpha_1\mathbf{A}_a +
+    \alpha_0\mathbf{I}
 \end{equation}
 
-\subsection{Pole Placement}
-The poles can be placed based on the requirements for settling time ($t_s$) and dampening ($\zeta$). This can be seen in \cref{eq:omega_n}, where the natural frequency is calculated from the damping ratio and the settling time.
+The rank of the augmented controllability matrix is determined to be five, meaning that the augmented system is fully controllable and all five closed-loop poles can be placed independently, subject to the requirement of conjugate pairs for complex poles.
+
+\subsection{Pole Placement}\cite{Haidekker2020}
+The dominant poles are determined based on the requirements for rise time ($t_r$), settling time ($t_s$) and damping ratio ($\zeta$). 
+
+As a critically damped dominant response is desired, the damping ratio is set to $\zeta=1$. The normalized step response of a critically damped second-order system is given by \cref{eq:critical_response}.
+
+\begin{equation}\label{eq:critical_response}
+    y(t)=1-(1+\omega_n t)e^{-\omega_n t}
+\end{equation}
+
+From this response, the 10--90\% rise time and the 2\% settling time can be expressed as in \cref{eq:time_requirements}.
+
+\begin{equation}\label{eq:time_requirements}
+    t_r \approx \frac{3.358}{\omega_n}
+    \qquad
+    t_s \approx \frac{5.834}{\omega_n}
+\end{equation}
+
+Inserting the requirements from \cref{sec:requirements} gives the minimum natural frequency.
 
 \begin{equation}\label{eq:omega_n}
-    \omega_n = 4/{\zeta \hspace{1pt} t_s} = 0.5
+    \omega_n \geq
+    \max\left(
+        \frac{3.358}{4},
+        \frac{5.834}{8}
+    \right)
+    \approx 0.8395 \, \mathrm{rad/s}
 \end{equation}
 
-The first two poles are then calculated in \cref{eq:poles}, using the natural frequency and the damping ratio, this gives the first two poles of the system. The remaining poles are placed by hand to design the behaviour of the system to the requirements. Those poles should be placed further to the left, to make sure the calculated poles are the dominant ones, and the remaining poles have less impact on the system.
+To account for the influence of the remaining poles, the natural frequency is initially chosen as $\omega_n=0.9\,\mathrm{rad/s}$. The two dominant poles are is given by \cref{eq:poles}
 
 \begin{equation}\label{eq:poles}
-    p_{1,2} = -\zeta \hspace{1pt} \omega_n \pm j \hspace{1pt} \omega_n \sqrt{1-\zeta^2} = -0.5, -0.5
+    p_{1,2} =
+    -\zeta\omega_n
+    \pm j\omega_n\sqrt{1-\zeta^2}
+    = -0.9,-0.9
 \end{equation}
 
+The remaining three poles are placed further to the left of the dominant poles. Their placement is based on a compromise between the desired response characteristics and the required control voltage.
+
+The resulting set of desired closed-loop poles is
+
+\begin{equation}\label{eq:desired_poles}
+    \mathbf{p} =
+    \begin{bmatrix}
+        -0.9 & -0.9 & -2.5 & -3 & -48.345
+    \end{bmatrix}
+\end{equation}
+
+As the augmented system is of fifth order, the second-order approximations are only used as an initial design criterion. The response characteristics and required control voltage are subsequently verified through simulation.
 
 
-\subsection{Discrete Full-State Feedback} \cite{braslavsky_discrete_time_control,chen_state_space_discretization}
+\subsection{Discrete Full-State Feedback}
+\cite{braslavsky_discrete_time_control,chen_state_space_discretization}
+
 The \ac{FSF} controller is implemented on a computer and calculates a new control input at each sampling instant. The actuator and the pendulum operate in continuous time. A block diagram of the discrete \ac{FSF} controller connected to the continuous system can be seen in \cref{fig:discrete_FSF}.
 
 \input{Figures/5 controller design/FSF_DISC}
 
-The discrete controller design is based on the augmented model from \cref{eq:augmented_state_space2}. To determine the discrete feedback gain, the control input $u(t)$ is kept as a separate input before applying the feedback law. The reference $r$ is set to zero for pole placement, since it does not affect the closed-loop poles. This gives the augmented system in \cref{eq:discrete_aug}.
+The discrete controller design is based on the state-space model from \cref{eq:state_space}. The physical system is discretized before introducing the integral state to ensure that the augmented model corresponds to the digital implementation. The continuous state-space equation is given in \cref{eq:discrete_state}.
 
-\begin{equation}\label{eq:discrete_aug}
-    \dot{\mathbf{x}}_a(t)
-    = \mathbf{A}_a \mathbf{x}_a(t) + \mathbf{B}_a u(t)
+\begin{equation}\label{eq:discrete_state}
+    \dot{\mathbf{x}}(t)
+    = \mathbf{A}\mathbf{x}(t) + \mathbf{B}u(t)
 \end{equation}
 
-At each sampling instant $nT$, the controller calculates the control input $u(nT)$, where $n$ is the sample index and $T$ is the sampling period. The zero-order hold keeps this input constant until the next sampling instant, as shown in \cref{eq:FSF_ZOH}.
+At each sampling instant $nT_s$, the controller calculates the control input $u(nT_s)$, where $n$ is the sample index and $T_s$ is the sampling period. The \ac{ZOH} keeps this input constant until the next sampling instant, as shown in \cref{eq:FSF_ZOH}.
 
 \begin{equation}\label{eq:FSF_ZOH}
-    u(t) = u(nT)
+    u(t) = u(nT_s)
     \qquad
-    nT \leq t < (n+1)T
+    nT_s \leq t < [n+1]T_s
 \end{equation}
 
-Solving \cref{eq:discrete_aug} over one sampling period with the input held constant gives \cref{eq:aug_disc_full}. The first term describes how the state at $nT$ evolves over one sampling period. The second term gives the contribution of the control input over the same period.
+Solving \cref{eq:discrete_state} over one sampling period with the input held constant gives \cref{eq:disc_full}. 
+The first term describes the evolution of the states, while the second term describes the contribution of the control input over the sampling period.
 
-\begin{equation}\label{eq:aug_disc_full}
-    \mathbf{x}_a\bigl((n+1)T\bigr)
-    = e^{\mathbf{A}_a T}\mathbf{x}_a(nT)
+\begin{equation}\label{eq:disc_full}
+    \mathbf{x}\bigl([n+1]T_s\bigr)
+    = e^{\mathbf{A}T_s}\mathbf{x}(nT_s)
     + \left(
-        \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau
-      \right) u(nT)
+        \int_0^{T_s}e^{\mathbf{A}\tau}\mathbf{B}
+        \,\mathrm{d}\tau
+    \right)u(nT_s)
 \end{equation}
 
-Defining $\mathbf{x}_a(n) = \mathbf{x}_a(nT)$ and $u(n) = u(nT)$, the augmented model can be written in discrete time as shown in \cref{eq:aug_disc}.
+Defining $\mathbf{x}[n]=\mathbf{x}(nT_s)$ and $u[n]=u(nT_s)$, the model can be written in discrete time as shown in \cref{eq:disc}.
 
-\begin{equation}\label{eq:aug_disc}
-    \mathbf{x}_a(n+1)
-    = \mathbf{A}_{a,d}\mathbf{x}_a(n) + \mathbf{B}_{a,d}u(n)
+\begin{equation}\label{eq:disc}
+    \mathbf{x}[n+1]
+    = \mathbf{A}_d\mathbf{x}[n]+\mathbf{B}_du[n]
 \end{equation}
 
-The discrete system matrix $\mathbf{A}_{a,d}$ and input matrix $\mathbf{B}_{a,d}$ are obtained from \cref{eq:aug_disc_full} and are given in \cref{eq:disc_A_B}.
+The discrete system matrices $\mathbf{A}_d$ and $\mathbf{B}_d$ are obtained from \cref{eq:disc_full} and are given in \cref{eq:disc_A_B}.
 
 \begin{equation}\label{eq:disc_A_B}
-    \mathbf{A}_{a,d} = e^{\mathbf{A}_a T}
+    \mathbf{A}_d=e^{\mathbf{A}T_s}
     \qquad
-    \mathbf{B}_{a,d}
-    = \int_0^T e^{\mathbf{A}_a \tau}\mathbf{B}_a \, \mathrm{d}\tau
+    \mathbf{B}_d=
+    \int_0^{T_s}e^{\mathbf{A}\tau}
+    \mathbf{B}\,\mathrm{d}\tau
+\end{equation}
+
+The integral state is discretized separately using backward Euler integration, an integration method with favourable numerical stability properties. The integral state is thereby updated using the error at the end of the sampling interval, as shown in \cref{eq:discrete_integral}.
+
+\begin{equation}\label{eq:discrete_integral}
+    x_i[n+1]=x_i[n]+T_s(\theta[n+1]-r[n+1])
+\end{equation}
+
+As the output is given by $\theta[n+1]=\mathbf{C}\mathbf{x}[n+1]$, inserting \cref{eq:disc} into \cref{eq:discrete_integral} gives the following \cref{eq:disc_integral_expanded}
+
+\begin{equation}\label{eq:disc_integral_expanded}
+    \begin{aligned}
+        x_i[n+1]={}&x_i[n]
+        +T_s\mathbf{C}\mathbf{A}_d\mathbf{x}[n]\\
+        &+T_s\mathbf{C}\mathbf{B}_du[n]
+        -T_sr[n+1]
+    \end{aligned}
+\end{equation}
+
+Combining the discretized physical system with the discrete integral state gives the augmented system matrices in \cref{eq:discrete_augmented_matrices}.
+
+\begin{equation}\label{eq:discrete_augmented_matrices}
+    \mathbf{A}_{a,d}=
+    \begin{bmatrix}
+        \mathbf{A}_d & \mathbf{0}\\
+        T_s\mathbf{C}\mathbf{A}_d & 1
+    \end{bmatrix}
+    \qquad
+    \mathbf{B}_{a,d}=
+    \begin{bmatrix}
+        \mathbf{B}_d\\
+        T_s\mathbf{C}\mathbf{B}_d
+    \end{bmatrix}
+\end{equation}
+
+The augmented discrete state-space model is given by \cref{eq:aug_disc}
+
+\begin{equation}\label{eq:aug_disc}
+    \mathbf{x}_a[n+1]=
+    \mathbf{A}_{a,d}\mathbf{x}_a[n]
+    +\mathbf{B}_{a,d}u[n]
+    +\begin{bmatrix}
+        \mathbf{0}\\
+        -T_s
+    \end{bmatrix}r[n+1]
 \end{equation}
 
 The discrete control law is given in \cref{eq:disc_control_law}, where $\mathbf{K}_{a,d}$ contains the feedback gains for the four original states and the integral state.
 
 \begin{equation}\label{eq:disc_control_law}
-    u(n) = -\mathbf{K}_{a,d}\mathbf{x}_a(n)
+    u[n]=-\mathbf{K}_{a,d}\mathbf{x}_a[n]
 \end{equation}
 
-Inserting \cref{eq:disc_control_law} into \cref{eq:aug_disc} gives the closed-loop system matrix $\mathbf{A}_{a,d}-\mathbf{B}_{a,d}\mathbf{K}_{a,d}$. To determine the desired eigenvalues of this matrix, each continuous pole $\lambda_i$ selected in the preceding section is mapped to a discrete pole $\lambda_{i,d}$ using \cref{eq:disc_eigen}.
+Inserting \cref{eq:disc_control_law} into \cref{eq:aug_disc} gives the discrete closed-loop system matrix.
+
+\begin{equation}\label{eq:disc_cl}
+    \mathbf{A}_{cl,a,d}=
+    \mathbf{A}_{a,d}-\mathbf{B}_{a,d}\mathbf{K}_{a,d}
+\end{equation}
+
+The reference input is set to zero for pole placement, as it does not affect the eigenvalues of the closed-loop system matrix.
+
+A sampling period of $T_s=0.01$ s is initially selected to account for the fast translational dynamics while maintaining sufficient sampling of the dominant closed-loop dynamics.
+
+The desired continuous poles from the preceding section are mapped to the discrete domain using \cref{eq:disc_eigen}.
 
 \begin{equation}\label{eq:disc_eigen}
-    \lambda_{i,d} = e^{\lambda_i T}
+    p_{i,d}=e^{p_iT_s}
 \end{equation}
 
-For the two dominant poles in \cref{eq:poles}, this gives $\lambda_{1,d}=\lambda_{2,d}=e^{-0.5T}$. The remaining three poles are mapped in the same way. Provided the discrete augmented system is controllable, the gain vector $\mathbf{K}_{a,d}$ can then be calculated using Ackermann's formula from \cref{eq:ackermann}, with the discrete matrices from \cref{eq:disc_A_B} and the characteristic polynomial formed from the five desired discrete poles.
+This results in the desired discrete poles given in \cref{eq:desired_discrete_poles}.
 
+\begin{equation}\label{eq:desired_discrete_poles}
+    \mathbf{p}_d =
+    \begin{bmatrix}
+        0.9910 &
+        0.9910 &
+        0.9753 &
+        0.9704 &
+        0.6167
+    \end{bmatrix}
+\end{equation}
+
+The discrete augmented controllability matrix is determined to have a rank of five, meaning that the augmented system is fully controllable. The desired characteristic polynomial is obtained from the five discrete poles as shown in \cref{eq:disc_char_pol}.
+
+\begin{equation}\label{eq:disc_char_pol}
+    \alpha_d(z)=\prod_{i=1}^{5}(z-p_{i,d})
+\end{equation}
+
+The discrete augmented gain vector is calculated using Ackermann's formula from \cref{eq:ackermann}, with the discrete augmented matrices and the desired characteristic polynomial. This results in the gain vector given in \cref{eq:discrete_gains}.
+
+\begin{equation}\label{eq:discrete_gains}
+    \mathbf{K}_{a,d}=
+    \begin{bmatrix}
+        5943 &
+        133.4 &
+        -1822 &
+        -293.5 &
+        -69.83
+    \end{bmatrix}
+\end{equation}
+
+The eigenvalues of $\mathbf{A}_{cl,a,d}$ are verified to correspond to the desired discrete poles. As all poles are located within the unit circle, the nominal discrete closed-loop system is asymptotically stable.
+
+The response characteristics and required control voltage are subsequently evaluated through simulation to determine whether the controller fulfils the requirements from \cref{sec:requirements}.
+
+
+\subsection{Actuator Saturation and Anti-Windup}
+
+The control voltage is limited to $\pm24$ V due 
+to the physical limitations of the actuator. 
+The applied control voltage is therefore given by \cref{eq:voltage_saturation}
+
+\begin{equation}\label{eq:voltage_saturation}
+    u[n]=\min(24,\max(-24,u_{\mathrm{raw}}[n]))
+\end{equation}
+
+$u_{\mathrm{raw}}[n]$ is the control voltage 
+calculated by the FSF control law.
+
+During saturation, the integral state may continue 
+to accumulate error, resulting in integral windup. 
+To prevent this, integration is disabled when the 
+integral contribution would drive the control 
+voltage further into saturation.
+
+As saturation introduces non-linear behaviour, 
+the response can no longer be determined solely 
+from the placed closed-loop poles.
 
 
 

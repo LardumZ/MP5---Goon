@@ -1,0 +1,125 @@
+
+    \tikzset{
+        structure/.style={
+            draw=blue!20!black,
+            line width=2.2pt,
+            line cap=round
+        },
+        reference/.style={
+            draw=gray!40,
+            line width=2.2pt,
+            line cap=round
+        },
+        dimension/.style={
+            draw=black!80,
+            thin,
+            |-|
+        },
+        mass/.style={
+            draw=blue!20!black,
+            fill=blue!15,
+            thick
+        },
+        pivot/.style={
+            circle,
+            draw=blue!20!black,
+            fill=white,
+            minimum size=5pt,
+            inner sep=0pt,
+            thick
+        }
+    }
+
+    % Black and yellow CoM symbol
+    \newcommand{\comsymbol}[1]{%
+        \begin{scope}[shift={#1}]
+            \fill[yellow!80!orange] (0,0) circle (0.10);
+            \fill[black] (0,0) -- (0.10,0)
+                arc (0:90:0.10) -- cycle;
+            \fill[black] (0,0) -- (-0.10,0)
+                arc (180:270:0.10) -- cycle;
+            \draw[black, thin] (0,0) circle (0.10);
+        \end{scope}
+    }
+
+    \resizebox{0.48\linewidth}{!}{%
+    \begin{tikzpicture}
+
+        % Pendulum parameters
+        \def\ang{0}
+        \def\rodlength{4.5}
+        \def\xb{-1.7}
+        \def\masswidth{1.05}
+        \def\massheight{1.05}
+
+        % Pulley and suspended mass parameters
+        \def\pulleyx{-4.1}
+        \def\pulleyy{-3.8}
+        \def\pulleyradius{0.35}
+        \def\hangingmassTop{-5.0}
+
+        % -----------------------------------------
+        % Stationary reference configuration
+        % -----------------------------------------
+        \draw[reference] (0,0) -- (0,-\rodlength);
+        \draw[reference] (-3.2,-\rodlength) -- (2.8,-\rodlength);
+
+        \draw[draw=gray!50, fill=gray!20]
+            ({-\masswidth/2},-\rodlength)
+            rectangle
+            ({\masswidth/2},{-\rodlength+\massheight});
+
+        % -----------------------------------------
+        % Rotated configuration
+        % -----------------------------------------
+        \begin{scope}[rotate=-\ang]
+
+            \draw[structure] (0,0) -- (0,-\rodlength);
+            \draw[structure] (-2.4,-\rodlength) -- (2.4,-\rodlength);
+
+            \draw[mass]
+                ({\xb-\masswidth/2},-\rodlength)
+                rectangle
+                ({\xb+\masswidth/2},{-\rodlength+\massheight});
+
+            \coordinate (B) at (\xb,{-\rodlength+\massheight/2});
+            \comsymbol{(B)}
+            \coordinate (C)
+                at ({\xb-\masswidth/2},{-\rodlength+\massheight});
+
+            % Distance from pendulum to block CoM
+            \draw[dimension]
+                (0,{-\rodlength+\massheight/2}) --
+                node[above] {$x$}
+                (B);
+
+        \end{scope}
+
+        % Pulley, string, and suspended mass
+        \draw[structure] (\pulleyx,\pulleyy) circle (\pulleyradius);
+        \fill[blue!20!black] (\pulleyx,\pulleyy) circle (0.05);
+        \draw[blue!20!black, line width=0.8pt]
+            (C) -- (\pulleyx,\pulleyy+\pulleyradius)
+            arc (90:180:\pulleyradius)
+            -- (\pulleyx-\pulleyradius,\hangingmassTop);
+        \draw[mass]
+            ({\pulleyx-\pulleyradius-0.4},\hangingmassTop)
+            rectangle
+            ({\pulleyx-\pulleyradius+0.4},{\hangingmassTop-0.8});
+        \node at
+            (\pulleyx-\pulleyradius,{\hangingmassTop-0.4}) {$m$};
+
+        % Angle
+        \draw[thin]
+            (0,-1)
+            arc[start angle=-90, end angle={-90-\ang}, radius=1];
+        \node at ({-90-\ang/2}:1.25) {$\theta=\ang^\circ$};
+
+        % Pivot
+        \node[pivot] at (0,0) {};
+
+    \end{tikzpicture}%
+    }
+
+    \caption{Illustration of the pendulum with a suspended mass over a pulley.}
+    \label{fig:AngularDampingPulley}

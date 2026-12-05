@@ -1,0 +1,89 @@
+\begin{tikzpicture}[line cap=round, line join=round]
+
+  % Colours
+  \definecolor{navy}{HTML}{1B1B4B}
+  \definecolor{support}{HTML}{BDBDBD}
+  \definecolor{supportfill}{HTML}{E6E6E6}
+  \definecolor{massfill}{HTML}{DCD8FA}
+  \definecolor{massline}{HTML}{3A3A7A}
+  \definecolor{hangfill}{HTML}{A9C4FF}
+  \definecolor{hangline}{HTML}{3D5A99}
+
+  % ---------------- Parameters ----------------
+  \def\railL{0}        % left end of rail (inner face of stop)
+  \def\railR{8}        % right end of rail (inner face of stop)
+  \def\cx{4.4}         % carriage centre
+  \def\cw{0.6}         % half carriage width
+  \def\px{-1.3}        % pulley centre x
+  \def\r{0.35}         % pulley radius
+  \def\sy{0.55}        % string height (top of pulley)
+  \pgfmathsetmacro{\py}{\sy-\r}
+  \def\by{-2.4}        % top of hanging mass
+  \def\pendulumangle{25} % illustrative pendulum displacement from vertical
+  \def\pendulumlength{2.2}
+  \def\comlength{0.9}
+  \pgfmathsetmacro{\pendX}{\cx+\pendulumlength*sin(\pendulumangle)}
+  \pgfmathsetmacro{\pendY}{0.95+\pendulumlength*cos(\pendulumangle)}
+  \pgfmathsetmacro{\comX}{\cx+\comlength*sin(\pendulumangle)}
+  \pgfmathsetmacro{\comY}{0.95+\comlength*cos(\pendulumangle)}
+
+  % ---------------- Rail + end stops ----------------
+  \draw[navy, line width=2.2pt] (\railL,0) -- (\railR,0);
+  \filldraw[fill=supportfill, draw=support, line width=0.8pt]
+    (\railL-0.35,-0.3) rectangle (\railL,0.3);
+  \filldraw[fill=supportfill, draw=support, line width=0.8pt]
+    (\railR,-0.3) rectangle (\railR+0.35,0.3);
+
+  % ---------------- Carriage ----------------
+  \filldraw[fill=massfill, draw=massline, line width=0.8pt]
+    (\cx-\cw,0.05) rectangle (\cx+\cw,0.95);
+  % centre of mass marker
+  \fill[navy] (\cx,0.5) circle (0.09);
+  \fill[yellow!80!orange] (\cx,0.5) -- ++(0:0.09) arc (0:90:0.09) -- cycle;
+  \fill[yellow!80!orange] (\cx,0.5) -- ++(180:0.09) arc (180:270:0.09) -- cycle;
+  \node[font=\small, massline] at (\cx,0.78) {$M$};
+
+  % ---------------- Pendulum ----------------
+  % Vertical reference and displaced pendulum arm
+  \draw[reference, dashed] (\cx,0.95) -- (\cx,3.35);
+  \draw[navy, line width=2.2pt] (\cx,0.95) -- (\pendX,\pendY);
+
+  % Transverse member at the end of the pendulum
+  \draw[navy, line width=2.2pt]
+    ({\pendX-0.4*cos(\pendulumangle)},
+     {\pendY+0.4*sin(\pendulumangle)})
+    --
+    ({\pendX+0.4*cos(\pendulumangle)},
+     {\pendY-0.4*sin(\pendulumangle)});
+
+  % Centre of mass marker on the pendulum
+  \fill[yellow!80!orange] (\comX,\comY) circle (0.10);
+  \fill[black] (\comX,\comY) -- ++(0:0.10)
+    arc (0:90:0.10) -- cycle;
+  \fill[black] (\comX,\comY) -- ++(180:0.10)
+    arc (180:270:0.10) -- cycle;
+  \draw[black, thin] (\comX,\comY) circle (0.10);
+
+  % Angular displacement and pivot
+  \draw[thin] (\cx,1.55)
+    arc[start angle=90,end angle={90-\pendulumangle},radius=0.60];
+  \node at
+    ({\cx+0.85*cos(90-\pendulumangle/2)},
+     {0.95+0.85*sin(90-\pendulumangle/2)}) {$\theta$};
+  \node[circle, draw=navy, fill=white, minimum size=5pt,
+    inner sep=0pt, thick] at (\cx,0.95) {};
+
+  % ---------------- Pulley ----------------
+  \draw[navy, line width=1pt] (\px,\py) circle (\r);
+  \fill[navy] (\px,\py) circle (0.05);
+
+  % ---------------- String ----------------
+  \draw[navy, line width=0.6pt]
+    (\cx-\cw,\sy) -- (\px,\sy) arc (90:180:\r) -- (\px-\r,\by);
+
+  % ---------------- Hanging mass block ----------------
+  \filldraw[fill=hangfill, draw=hangline, line width=0.8pt]
+    (\px-\r-0.4,\by) rectangle (\px-\r+0.4,\by-0.8);
+  \node[font=\small, hangline] at (\px-\r,\by-0.4) {$m$};
+
+\end{tikzpicture}

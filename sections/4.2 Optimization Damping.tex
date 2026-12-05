@@ -1,17 +1,16 @@
-\newpage\section{Free-Oscillation}\label{sec:freeoscillation}
-With the paddle submerged in water, the experiment measures how the pendulum moves and slows down. The script uses the measurements to estimate four model parameters: angular damping $B_\theta$, two mass moments $m_p x_p$ and $m_p y_p+m_b y_b$, and the grouped inertia $J_{bo}+J_p+m_b y_b^2$. The mass moments affect the pendulum's balance and gravity, while damping and inertia affect its motion. Static angles at different block positions help estimate the mass moments; the swing recordings help estimate damping and inertia. The setup is shown in \cref{goon} and \cref{fig:AngularDampingIllustation}.
+\newpage\section{Free-Oscillation}\label{sec:FreeOscillation}
+With the paddle submerged in water, the experiment measures the angle over time. The script uses the measurements to estimate the \(A\). matrix \cref{eq:siso A-matrix}. The setup is shown in \cref{goon} and \cref{fig:AngularDampingIllustation}.
 
 \input{Figures/4 Experiements/PendulPaddleBasin} \todo{Add pic of setup}
 
-For each run the block is held at a fixed position, the pendulum is raised to \ang{30}, and the angle recording is started before the pendulum is released. The angle is recorded for 5 seconds as the pendulum swings.
-
-The reason it only records for 5 seconds is that the movement of the paddle in the basin generates waves that reflect off the ends of the basin, at around 5 seconds these waves start dominating, as seen in \cref{fig:why5seconds}. Notice how the amplitude stays roughly stable for about 2 seconds then actually increases again. 
+For each run the block is held at a fixed position, the pendulum is raised to \ang{30}, the recording is started and the pendulum is released. The angle is recorded for 5 seconds as the pendulum swings. The collected data was then fed into the MATLAB script \texttt{fitFixedBlockRingdown.m}\cite{fitFBR}. The recording only lasts 5 seconds due to the paddle generating waves that reflect off the ends of the basin, at around 5 seconds these waves start dominating, as seen in \cref{fig:why5seconds}. Notice how the amplitude stays roughly stable for about 2 seconds then actually increases again. 
 
 \begin{figure}[h]
     \centering
-    \includesvg[width=0.90\linewidth,inkscapelatex=false]{Figures/4 Experiements/why5seconds}
+    \includesvg[width=0.70\linewidth,inkscapelatex=false]{Figures/4 Experiements/why5secondsclear.svg}
     \caption{Two runs that were run for longer than 5 seconds showing the wave flattening out and then increasing in amplitude.}
     \label{fig:why5seconds}
 \end{figure}
 
-The data collected was fed into the MATLAB script \texttt{fitFixedBlockRingdown.m}
+\subsection{Data Processing}\label{sec:FreeOsc:Processing} 
+The script loads the data, identifies the starting point and fits a damped oscillation model to the data. It then extracts the dynamic parameters and calculates the unknown elements of the state-space matrix \(A\). 
